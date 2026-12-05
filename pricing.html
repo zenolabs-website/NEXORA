@@ -39,8 +39,14 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope',sans-serif;
   overflow-x: hidden;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+body.page-loaded {
+  opacity: 1;
 }
 
 body::before {
@@ -95,6 +101,7 @@ nav {
   justify-content: space-between;
   background: rgba(9,7,19,.78);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -310,6 +317,24 @@ nav {
 
 .price-card:hover::before {
   left: 120%;
+}
+
+.price-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    250px circle at var(--mouse-x,50%) var(--mouse-y,50%),
+    rgba(146,85,255,.12),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.price-card:hover::after {
+  opacity: 1;
 }
 
 .price-card:hover {
@@ -783,6 +808,7 @@ button:focus-visible {
     width: 100%;
     background: rgba(12,9,24,.98);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     padding: 25px 7%;
     display: none;
     flex-direction: column;
@@ -891,6 +917,10 @@ button:focus-visible {
     opacity: 1;
     transform: none;
   }
+
+  body {
+    opacity: 1;
+  }
 }
 </style>
 </head>
@@ -910,6 +940,7 @@ button:focus-visible {
     aria-label="Open navigation"
     aria-expanded="false"
     aria-controls="navLinks"
+    type="button"
   >☰</button>
 
   <div class="nav-links" id="navLinks">
@@ -917,7 +948,7 @@ button:focus-visible {
     <a href="services.html">Services</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="about.html">About</a>
-    <a href="pricing.html" class="active">Pricing</a>
+    <a href="pricing.html" class="active" aria-current="page">Pricing</a>
     <a href="contact.html" class="nav-cta">Start a project ↗</a>
   </div>
 </nav>
@@ -1160,9 +1191,9 @@ button:focus-visible {
   <div class="faq-list">
 
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">
+      <button class="faq-question" type="button" aria-expanded="false">
         Do you have fixed prices?
-        <span>+</span>
+        <span aria-hidden="true">+</span>
       </button>
 
       <div class="faq-answer">
@@ -1175,9 +1206,9 @@ button:focus-visible {
     </div>
 
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">
+      <button class="faq-question" type="button" aria-expanded="false">
         Can I request a completely custom package?
-        <span>+</span>
+        <span aria-hidden="true">+</span>
       </button>
 
       <div class="faq-answer">
@@ -1189,9 +1220,9 @@ button:focus-visible {
     </div>
 
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">
+      <button class="faq-question" type="button" aria-expanded="false">
         Do you work with international clients?
-        <span>+</span>
+        <span aria-hidden="true">+</span>
       </button>
 
       <div class="faq-answer">
@@ -1203,9 +1234,9 @@ button:focus-visible {
     </div>
 
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">
+      <button class="faq-question" type="button" aria-expanded="false">
         How do I get started?
-        <span>+</span>
+        <span aria-hidden="true">+</span>
       </button>
 
       <div class="faq-answer">
@@ -1241,8 +1272,8 @@ button:focus-visible {
       <a href="pricing.html">Pricing</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:oketomiwo52@gmail.com">Email NEXORA</a>
-      <a href="https://wa.me/2348161676666" target="_blank" rel="noopener">WhatsApp Nigeria</a>
-      <a href="https://wa.me/447435967118" target="_blank" rel="noopener">WhatsApp UK</a>
+      <a href="https://wa.me/2348161676666" target="_blank" rel="noopener noreferrer">WhatsApp Nigeria</a>
+      <a href="https://wa.me/447435967118" target="_blank" rel="noopener noreferrer">WhatsApp UK</a>
     </div>
 
   </div>
@@ -1255,7 +1286,7 @@ button:focus-visible {
 </footer>
 
 <!-- BACK TO TOP -->
-<button class="back-top" id="backTop" aria-label="Back to top">
+<button class="back-top" id="backTop" aria-label="Back to top" type="button">
   ↑
 </button>
 
@@ -1268,13 +1299,24 @@ button:focus-visible {
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
+function closeMobileMenu() {
+  if (!menuBtn || !navLinks) return;
+
+  navLinks.classList.remove("show");
+
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open navigation");
+
+  menuBtn.innerHTML = "☰";
+}
+
 if (menuBtn && navLinks) {
 
   menuBtn.addEventListener("click", () => {
 
     const isOpen = navLinks.classList.toggle("show");
 
-    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
 
     menuBtn.setAttribute(
       "aria-label",
@@ -1285,41 +1327,19 @@ if (menuBtn && navLinks) {
 
   });
 
-  // Close menu after selecting a page
-
   navLinks.querySelectorAll("a").forEach(link => {
 
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("show");
-
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.setAttribute("aria-label", "Open navigation");
-
-      menuBtn.innerHTML = "☰";
-
-    });
+    link.addEventListener("click", closeMobileMenu);
 
   });
-
-  // Close menu when pressing Escape
 
   document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
-
-      navLinks.classList.remove("show");
-
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.setAttribute("aria-label", "Open navigation");
-
-      menuBtn.innerHTML = "☰";
-
+      closeMobileMenu();
     }
 
   });
-
-  // Close menu when clicking outside
 
   document.addEventListener("click", event => {
 
@@ -1327,14 +1347,15 @@ if (menuBtn && navLinks) {
       !navLinks.contains(event.target) &&
       !menuBtn.contains(event.target)
     ) {
+      closeMobileMenu();
+    }
 
-      navLinks.classList.remove("show");
+  });
 
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.setAttribute("aria-label", "Open navigation");
+  window.addEventListener("resize", () => {
 
-      menuBtn.innerHTML = "☰";
-
+    if (window.innerWidth > 700) {
+      closeMobileMenu();
     }
 
   });
@@ -1402,7 +1423,7 @@ faqItems.forEach(item => {
 
     const isOpen = item.classList.contains("open");
 
-    // Close all other questions
+    // Close all FAQ items first
 
     faqItems.forEach(otherItem => {
 
@@ -1424,7 +1445,7 @@ faqItems.forEach(item => {
 
     });
 
-    // Open selected question
+    // Open the selected item
 
     if (!isOpen) {
 
@@ -1442,7 +1463,7 @@ faqItems.forEach(item => {
 
 
 /* =================================
-   SCROLL PROGRESS BAR
+   SCROLL PROGRESS + BACK TO TOP
 ================================= */
 
 const progressBar = document.getElementById("progress");
@@ -1465,13 +1486,9 @@ function updateScrollEffects() {
   if (backTop) {
 
     if (scrollTop > 450) {
-
       backTop.classList.add("show");
-
     } else {
-
       backTop.classList.remove("show");
-
     }
 
   }
@@ -1482,11 +1499,13 @@ window.addEventListener("scroll", updateScrollEffects, {
   passive: true
 });
 
+window.addEventListener("resize", updateScrollEffects);
+
 updateScrollEffects();
 
 
 /* =================================
-   BACK TO TOP
+   BACK TO TOP BUTTON
 ================================= */
 
 if (backTop) {
@@ -1521,6 +1540,13 @@ document.querySelectorAll(".price-card").forEach(card => {
 
   });
 
+  card.addEventListener("pointerleave", () => {
+
+    card.style.setProperty("--mouse-x", "50%");
+    card.style.setProperty("--mouse-y", "50%");
+
+  });
+
 });
 
 
@@ -1541,11 +1567,19 @@ if (yearElement) {
    PAGE LOAD EFFECT
 ================================= */
 
-window.addEventListener("load", () => {
-
+function showPage() {
   document.body.classList.add("page-loaded");
+}
 
-});
+if (document.readyState === "complete") {
+
+  showPage();
+
+} else {
+
+  window.addEventListener("load", showPage, { once: true });
+
+}
 
 </script>
 
