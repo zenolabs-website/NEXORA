@@ -5,16 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080914">
-<meta name="description" content="NEXORA creates modern websites and powerful digital experiences.">
-<title>NEXORA — We Build Digital Experiences</title>
+<meta name="description" content="NEXORA creates distinctive digital experiences through creative website design, development and digital solutions.">
+<title>NEXORA — Digital Experiences Beyond Limits</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --bg:#080914;
   --surface:#111323;
+  --surface2:#171a2d;
   --white:#f6f7ff;
   --muted:#969bb4;
   --lime:#c8ff59;
@@ -27,47 +29,20 @@
   --mono:'DM Mono',monospace;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-body {
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
   background:var(--bg);
   color:var(--white);
   font-family:var(--body);
   overflow-x:hidden;
 }
+body.intro-active{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+::selection{background:var(--lime);color:#080914}
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
-
-button { font:inherit; }
-
-::selection {
-  background:var(--lime);
-  color:#080914;
-}
-
-#progress {
-  position:fixed;
-  z-index:1000;
-  top:0;
-  left:0;
-  width:0;
-  height:3px;
-  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--lime));
-}
-
-#particles {
+#particles{
   position:fixed;
   inset:0;
   width:100%;
@@ -76,1390 +51,1250 @@ button { font:inherit; }
   pointer-events:none;
 }
 
-.background-glow {
+.ambient{
   position:fixed;
   inset:0;
-  z-index:-3;
   pointer-events:none;
+  z-index:-3;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(155,120,255,.12),transparent 38%),
+    radial-gradient(ellipse at 85% 30%,rgba(80,231,255,.08),transparent 34%),
+    radial-gradient(ellipse at 55% 95%,rgba(200,255,89,.055),transparent 35%);
+}
+
+.noise{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.025;
+  z-index:20;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* INTRO */
+
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#080914;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+#intro.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.intro-glow{
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(155,120,255,.18),transparent 68%);
+  animation:glowPulse 4s ease-in-out infinite alternate;
+}
+.intro-content{
+  width:min(850px,100%);
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+.intro-label{
+  color:var(--lime);
+  font:11px var(--mono);
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+.intro-window{
+  width:100%;
+  background:rgba(17,19,35,.93);
+  border:1px solid rgba(155,120,255,.32);
+  border-radius:15px;
+  overflow:hidden;
+  text-align:left;
+  box-shadow:0 25px 100px rgba(0,0,0,.5),0 0 60px rgba(155,120,255,.10);
+  animation:windowAppear 1s both;
+}
+.window-bar{
+  height:43px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  padding:0 15px;
+  gap:7px;
+}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot:nth-child(1){background:#ff7070}
+.dot:nth-child(2){background:#ffc45d}
+.dot:nth-child(3){background:var(--lime)}
+.window-title{
+  margin-left:auto;
+  margin-right:auto;
+  color:var(--muted);
+  font:10px var(--mono);
+}
+.code-area{
+  padding:25px;
+  min-height:205px;
+  font:12px/2 var(--mono);
+  color:#aab0cc;
   overflow:hidden;
 }
-
-.background-glow span {
+.code-line{opacity:0;animation:codeIn .3s forwards}
+.code-line:nth-child(1){animation-delay:.5s}
+.code-line:nth-child(2){animation-delay:.9s}
+.code-line:nth-child(3){animation-delay:1.3s}
+.code-line:nth-child(4){animation-delay:1.7s}
+.code-line:nth-child(5){animation-delay:2.1s}
+.code-line:nth-child(6){animation-delay:2.5s}
+.code-line:nth-child(7){animation-delay:2.9s}
+.code-line:nth-child(8){animation-delay:3.3s}
+.code-purple{color:var(--purple)}
+.code-lime{color:var(--lime)}
+.code-cyan{color:var(--cyan)}
+.code-pink{color:var(--pink)}
+.intro-status{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font:10px var(--mono);
+  margin:19px 0 10px;
+}
+.loading-track{
+  height:3px;
+  background:#22253b;
+  border-radius:10px;
+  overflow:hidden;
+}
+.loading-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--lime));
+  animation:load 4.7s ease forwards;
+}
+.intro-brand{
+  margin-top:30px;
+  font:700 clamp(34px,8vw,70px) var(--heading);
+  letter-spacing:-4px;
+  opacity:0;
+  animation:brandReveal .8s 3.7s forwards;
+}
+.intro-brand span{color:var(--lime)}
+.intro-caption{
+  font:10px var(--mono);
+  color:var(--muted);
+  letter-spacing:3px;
+  margin-top:10px;
+  opacity:0;
+  animation:brandReveal .8s 4s forwards;
+}
+.skip-intro{
   position:absolute;
-  width:400px;
-  height:400px;
-  border-radius:50%;
-  filter:blur(130px);
-  opacity:.13;
-  animation:floatGlow 13s ease-in-out infinite alternate;
+  bottom:25px;
+  right:25px;
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:10px 16px;
+  border-radius:30px;
+  font:10px var(--mono);
+  cursor:pointer;
+  transition:.3s;
 }
+.skip-intro:hover{border-color:var(--lime);color:var(--lime)}
 
-.background-glow span:nth-child(1) {
-  background:var(--purple);
-  left:-180px;
-  top:10%;
+@keyframes codeIn{to{opacity:1}}
+@keyframes load{to{width:100%}}
+@keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes windowAppear{
+  from{opacity:0;transform:translateY(35px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
-
-.background-glow span:nth-child(2) {
-  background:var(--cyan);
-  right:-180px;
-  top:45%;
-  animation-delay:-5s;
-}
-
-.background-glow span:nth-child(3) {
-  background:var(--pink);
-  left:35%;
-  bottom:-250px;
-  animation-delay:-8s;
-}
-
-@keyframes floatGlow {
-  to { transform:translate(70px,-60px) scale(1.25); }
-}
-
-/* ANNOUNCEMENT */
-
-.announcement {
-  text-align:center;
-  padding:10px;
-  background:#111323;
-  border-bottom:1px solid var(--border);
-  color:var(--lime);
-  font:9px var(--mono);
-  letter-spacing:2px;
+@keyframes glowPulse{
+  from{transform:scale(.8);opacity:.5}
+  to{transform:scale(1.2);opacity:1}
 }
 
 /* NAVIGATION */
 
-.header {
-  position:sticky;
+header{
+  position:fixed;
   top:0;
-  z-index:200;
-  background:rgba(8,9,20,.78);
-  backdrop-filter:blur(20px);
+  left:0;
+  width:100%;
+  z-index:100;
   border-bottom:1px solid transparent;
-  transition:.3s;
+  transition:.35s;
 }
-
-.header.scrolled {
+header.scrolled{
+  background:rgba(8,9,20,.88);
+  backdrop-filter:blur(18px);
   border-color:var(--border);
-  background:rgba(8,9,20,.96);
 }
-
-.navbar {
+.navbar{
   max-width:1250px;
   margin:auto;
-  padding:19px 6%;
+  padding:20px 5%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:25px;
 }
-
-.logo {
-  font:700 28px var(--heading);
+.logo{
+  font:700 27px var(--heading);
   letter-spacing:-1.5px;
 }
-
-.logo span { color:var(--lime); }
-
-.nav-links {
+.logo span{color:var(--lime)}
+.nav-links{
   display:flex;
   align-items:center;
-  gap:25px;
-  list-style:none;
+  gap:32px;
 }
-
-.nav-links a {
-  font-size:11px;
+.nav-links a{
   color:var(--muted);
+  font-size:12px;
   transition:.3s;
 }
-
-.nav-links a:hover,
-.nav-links a.active {
-  color:var(--lime);
+.nav-links a:hover,.nav-links a.active{color:var(--lime)}
+.nav-contact{
+  padding:11px 18px;
+  border:1px solid rgba(200,255,89,.5);
+  border-radius:30px;
+  color:var(--lime)!important;
 }
-
-.nav-action {
-  background:var(--lime);
-  color:#111;
-  padding:13px 18px;
-  font:700 10px var(--mono);
-  letter-spacing:1px;
-  transition:.3s;
-}
-
-.nav-action:hover {
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px #c8ff5940;
-}
-
-.menu-toggle {
+.nav-contact:hover{background:var(--lime);color:#080914!important}
+.menu-toggle{
   display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  background:var(--surface);
   color:white;
-  background:none;
-  border:0;
-  font-size:26px;
+  border-radius:10px;
   cursor:pointer;
+  font-size:20px;
 }
 
-/* HERO */
+/* GENERAL */
 
-.hero {
-  min-height:690px;
-  padding:100px 6% 90px;
-  display:flex;
-  align-items:center;
-  position:relative;
-}
-
-.hero-inner {
-  max-width:1200px;
-  margin:auto;
-  width:100%;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:50px;
-}
-
-.eyebrow {
+.container{width:min(1150px,90%);margin:auto}
+.section{padding:110px 0}
+.eyebrow{
   color:var(--lime);
   font:10px var(--mono);
-  letter-spacing:3px;
-  margin-bottom:23px;
+  letter-spacing:2.5px;
+  margin-bottom:20px;
 }
-
-.status-dot {
-  display:inline-block;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--lime);
-  margin-right:8px;
-  box-shadow:0 0 12px var(--lime);
-  animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity:.3; transform:scale(.7); }
-}
-
-.hero h1 {
-  font:700 clamp(48px,7vw,82px)/1.04 var(--heading);
-  letter-spacing:-4px;
-}
-
-.gradient-text {
+.gradient-text{
   background:linear-gradient(100deg,var(--lime),var(--cyan),var(--purple),var(--pink));
-  background-size:300%;
+  background-size:200% auto;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  animation:gradient 8s linear infinite;
+  animation:gradientMove 7s linear infinite;
 }
-
-@keyframes gradient {
-  to { background-position:300% center; }
+@keyframes gradientMove{to{background-position:200% center}}
+.section-heading{max-width:700px;margin-bottom:55px}
+.section-heading h2{
+  font:600 clamp(34px,5vw,57px)/1.12 var(--heading);
+  letter-spacing:-2px;
+  margin-bottom:20px;
 }
-
-.hero-copy {
-  max-width:530px;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.9;
-  margin:25px 0 30px;
-}
-
-.hero-buttons {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-.btn-primary,
-.btn-outline {
+.section-heading p{color:var(--muted);line-height:1.8;max-width:560px}
+.btn-primary,.btn-outline{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:13px;
-  padding:16px 22px;
-  font:700 10px var(--mono);
-  letter-spacing:1px;
+  gap:12px;
+  padding:15px 23px;
+  border-radius:5px;
+  font:11px var(--mono);
+  letter-spacing:.5px;
   transition:.3s;
 }
-
-.btn-primary {
+.btn-primary{
+  color:#080914;
   background:var(--lime);
-  color:#10120a;
+  border:1px solid var(--lime);
 }
-
-.btn-primary:hover {
+.btn-primary:hover{
   transform:translateY(-4px);
-  box-shadow:0 12px 35px #c8ff5940;
+  box-shadow:0 12px 35px rgba(200,255,89,.2);
 }
-
-.btn-outline {
+.btn-outline{
   border:1px solid var(--border);
   color:var(--white);
 }
-
-.btn-outline:hover {
-  border-color:var(--cyan);
-  color:var(--cyan);
-  transform:translateY(-4px);
+.btn-outline:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-3px)}
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
 }
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
 
-.hero-meta {
-  display:flex;
-  gap:30px;
-  margin-top:45px;
-  flex-wrap:wrap;
-}
+/* HERO */
 
-.hero-meta div {
-  border-left:1px solid var(--lime);
-  padding-left:13px;
-}
-
-.hero-meta strong {
-  display:block;
-  font:600 18px var(--heading);
-}
-
-.hero-meta small {
-  color:var(--muted);
-  font:9px var(--mono);
-}
-
-/* CODE WINDOW */
-
-.code-scene {
-  position:relative;
-  perspective:1000px;
-}
-
-.code-window {
-  background:rgba(17,19,35,.92);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:13px;
-  overflow:hidden;
-  box-shadow:0 35px 100px #0008,0 0 60px #9b78ff12;
-  transform:rotateY(-7deg) rotateX(3deg);
-  animation:windowFloat 6s ease-in-out infinite;
-}
-
-@keyframes windowFloat {
-  50% { transform:rotateY(-3deg) rotateX(1deg) translateY(-12px); }
-}
-
-.window-bar {
+.hero{
+  min-height:100vh;
   display:flex;
   align-items:center;
-  gap:8px;
-  padding:15px 18px;
-  background:#1b1e32;
-  border-bottom:1px solid var(--border);
+  padding:150px 0 90px;
+  position:relative;
 }
-
-.window-dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:60px;
+  align-items:center;
 }
-
-.window-dot:nth-child(1) { background:#ff6d76; }
-.window-dot:nth-child(2) { background:#ffc45e; }
-.window-dot:nth-child(3) { background:#65dc8a; }
-
-.window-title {
-  margin:auto;
+.hero h1{
+  font:700 clamp(48px,7vw,82px)/1.02 var(--heading);
+  letter-spacing:-5px;
+  margin-bottom:25px;
+}
+.hero-copy{
+  max-width:510px;
   color:var(--muted);
-  font:9px var(--mono);
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:32px;
 }
-
-.code-content {
-  padding:25px 22px 30px;
-  font:11px/2 var(--mono);
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.code-line {
-  display:block;
-  min-height:22px;
-}
-
-.line-number {
-  display:inline-block;
-  width:29px;
-  color:#555b76;
-  user-select:none;
-}
-
-.code-purple { color:#c49bff; }
-.code-green { color:#c8ff59; }
-.code-cyan { color:#50e7ff; }
-.code-orange { color:#ffbd80; }
-.code-white { color:#f1f1fa; }
-
-.code-cursor {
-  display:inline-block;
-  width:7px;
-  height:14px;
-  background:var(--lime);
-  vertical-align:middle;
-  animation:blink .8s steps(2) infinite;
-}
-
-@keyframes blink {
-  50% { opacity:0; }
-}
-
-.floating-chip {
-  position:absolute;
-  padding:13px 16px;
-  border:1px solid var(--border);
-  background:#171a2d;
-  border-radius:8px;
-  box-shadow:0 15px 35px #0006;
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{
+  margin-top:35px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
   font:10px var(--mono);
-  animation:chipFloat 4s ease-in-out infinite;
 }
-
-.floating-chip.one {
-  top:-28px;
-  right:-15px;
-  color:var(--lime);
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 13px var(--lime);
 }
-
-.floating-chip.two {
-  bottom:-25px;
-  left:-20px;
-  color:var(--cyan);
-  animation-delay:-2s;
+.hero-visual{position:relative;min-width:0}
+.orbit{
+  position:absolute;
+  width:400px;
+  height:400px;
+  border:1px solid rgba(155,120,255,.14);
+  border-radius:50%;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  animation:rotate 35s linear infinite;
 }
-
-@keyframes chipFloat {
-  50% { transform:translateY(-10px); }
+.orbit:before,.orbit:after{
+  content:"";
+  position:absolute;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--lime);
+  top:40px;left:50px;
+  box-shadow:0 0 20px var(--lime);
 }
+.orbit:after{
+  top:auto;left:auto;bottom:50px;right:30px;
+  background:var(--cyan);
+  box-shadow:0 0 20px var(--cyan);
+}
+@keyframes rotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-card{
+  position:relative;
+  z-index:2;
+  background:linear-gradient(145deg,rgba(25,28,49,.96),rgba(12,14,28,.96));
+  border:1px solid rgba(155,120,255,.25);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,.35),0 0 60px rgba(155,120,255,.08);
+  transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);
+  transition:.5s;
+}
+.hero-card:hover{transform:perspective(1000px) rotateY(0) rotateX(0) translateY(-5px)}
+.card-top{
+  padding:15px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.card-top span{font:10px var(--mono);color:var(--muted)}
+.card-lights{display:flex;gap:5px}
+.card-lights i{width:7px;height:7px;border-radius:50%;background:var(--purple)}
+.card-lights i:nth-child(2){background:var(--cyan)}
+.card-lights i:nth-child(3){background:var(--lime)}
+.mock-site{padding:22px}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.mock-logo{font:700 15px var(--heading)}
+.mock-logo span{color:var(--lime)}
+.mock-menu{display:flex;gap:12px}
+.mock-menu i{width:24px;height:4px;background:#42465f;border-radius:5px}
+.mock-hero{
+  background:linear-gradient(120deg,rgba(155,120,255,.17),rgba(80,231,255,.08));
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;
+  padding:30px 20px;
+  min-height:175px;
+}
+.mock-tag{font:8px var(--mono);color:var(--lime);letter-spacing:2px}
+.mock-title{
+  font:700 clamp(21px,3vw,32px)/1.1 var(--heading);
+  margin:13px 0;
+  max-width:280px;
+}
+.mock-title span{color:var(--cyan)}
+.mock-description{height:5px;width:75%;background:#42465f;border-radius:5px;margin-bottom:7px}
+.mock-description.short{width:48%}
+.mock-button{width:85px;height:24px;border-radius:4px;background:var(--lime);margin-top:18px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mock-mini{
+  height:65px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:linear-gradient(145deg,rgba(155,120,255,.12),rgba(80,231,255,.04));
+}
+.floating-chip{
+  position:absolute;
+  z-index:3;
+  background:#171a2d;
+  border:1px solid var(--border);
+  padding:12px 15px;
+  border-radius:8px;
+  font:10px var(--mono);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  animation:float 5s ease-in-out infinite;
+}
+.chip-one{top:-25px;right:-25px;color:var(--cyan)}
+.chip-two{bottom:15px;left:-30px;color:var(--lime);animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
 
 /* MARQUEE */
 
-.marquee {
+.marquee{
   overflow:hidden;
   border-top:1px solid var(--border);
   border-bottom:1px solid var(--border);
-  padding:21px 0;
-  background:#101222;
+  padding:23px 0;
+  background:rgba(255,255,255,.015);
 }
-
-.marquee-track {
+.marquee-track{
   display:flex;
   width:max-content;
   animation:marquee 30s linear infinite;
 }
-
-.marquee-track span {
-  white-space:nowrap;
-  padding:0 28px;
-  color:#c2c4d5;
-  font:11px var(--mono);
-  letter-spacing:2px;
-}
-
-.marquee-track b {
-  color:var(--lime);
-  margin-right:20px;
-}
-
-@keyframes marquee {
-  to { transform:translateX(-50%); }
-}
-</style>
-</head>
-
-<body>
-
-<div id="progress"></div>
-
-<div class="background-glow">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
-
-<canvas id="particles"></canvas>
-
-<div class="announcement">
-  ✦ THINK BIGGER. BUILD SMARTER. GO BEYOND. ✦
-</div>
-
-<header class="header" id="header">
-  <nav class="navbar">
-    <a href="index.html" class="logo">NEXORA<span>.</span></a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-
-    <a href="contact.html" class="nav-action">LET'S TALK ↗</a>
-
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">☰</button>
-  </nav>
-      </header>
-      
-<main>
-
-<!-- HERO SECTION -->
-
-<section class="hero">
-  <div class="hero-inner">
-
-    <div class="hero-text">
-      <div class="eyebrow reveal">
-        <span class="status-dot"></span>
-        CREATIVE DIGITAL STUDIO
-      </div>
-
-      <h1 class="reveal delay-1">
-        We don't just<br>
-        build websites.<br>
-        We build <span class="gradient-text">impact.</span>
-      </h1>
-
-      <p class="hero-copy reveal delay-2">
-        NEXORA transforms ideas into powerful digital experiences.
-        From beautiful websites to intelligent digital solutions,
-        we help ambitious brands move forward.
-      </p>
-
-      <div class="hero-buttons reveal delay-2">
-        <a href="contact.html" class="btn-primary">
-          START A PROJECT <span>↗</span>
-        </a>
-        <a href="portfolio.html" class="btn-outline">
-          EXPLORE OUR WORK <span>→</span>
-        </a>
-      </div>
-
-      <div class="hero-meta reveal">
-        <div>
-          <strong>01</strong>
-          <small>CREATIVE THINKING</small>
-        </div>
-        <div>
-          <strong>02</strong>
-          <small>DIGITAL DESIGN</small>
-        </div>
-        <div>
-          <strong>03</strong>
-          <small>SMART DEVELOPMENT</small>
-        </div>
-      </div>
-    </div>
-
-    <!-- ANIMATED CODE WINDOW -->
-
-    <div class="code-scene reveal delay-2">
-      <div class="floating-chip one">✦ CREATIVE DEVELOPER</div>
-
-      <div class="code-window">
-        <div class="window-bar">
-          <span class="window-dot"></span>
-          <span class="window-dot"></span>
-          <span class="window-dot"></span>
-          <span class="window-title">nexora / experience.html</span>
-        </div>
-
-        <div class="code-content">
-<span class="code-line"><span class="line-number">01</span><span class="code-purple">const</span> <span class="code-cyan">nexora</span> = {</span>
-<span class="code-line"><span class="line-number">02</span>  <span class="code-green">vision</span>: <span class="code-orange">"Think beyond"</span>,</span>
-<span class="code-line"><span class="line-number">03</span>  <span class="code-green">design</span>: <span class="code-orange">"Beautiful & bold"</span>,</span>
-<span class="code-line"><span class="line-number">04</span>  <span class="code-green">technology</span>: [</span>
-<span class="code-line"><span class="line-number">05</span>    <span class="code-orange">"HTML"</span>, <span class="code-orange">"CSS"</span>,</span>
-<span class="code-line"><span class="line-number">06</span>    <span class="code-orange">"JavaScript"</span></span>
-<span class="code-line"><span class="line-number">07</span>  ],</span>
-<span class="code-line"><span class="line-number">08</span>  <span class="code-green">mission</span>: <span class="code-orange">"Build impact"</span></span>
-<span class="code-line"><span class="line-number">09</span>};</span>
-<span class="code-line"><span class="line-number">10</span></span>
-<span class="code-line"><span class="line-number">11</span><span class="code-purple">function</span> <span class="code-cyan">createFuture</span>() {</span>
-<span class="code-line"><span class="line-number">12</span>  <span class="code-purple">return</span> <span class="code-white">innovation</span>;</span>
-<span class="code-line"><span class="line-number">13</span>}</span>
-<span class="code-line"><span class="line-number">14</span><span class="code-green">// The next big idea starts here.</span></span>
-<span class="code-line"><span class="line-number">15</span><span class="code-cyan">createFuture()</span><span class="code-white">;</span><span class="code-cursor"></span></span>
-        </div>
-      </div>
-
-      <div class="floating-chip two">✧ HTML · CSS · JAVASCRIPT</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- MOVING TECHNOLOGY TEXT -->
-
-<div class="marquee">
-  <div class="marquee-track">
-    <span><b>✦</b> WEB DEVELOPMENT</span>
-    <span><b>✦</b> CREATIVE DESIGN</span>
-    <span><b>✦</b> DIGITAL EXPERIENCES</span>
-    <span><b>✦</b> BRAND IDENTITY</span>
-    <span><b>✦</b> INNOVATION</span>
-    <span><b>✦</b> WEB DEVELOPMENT</span>
-    <span><b>✦</b> CREATIVE DESIGN</span>
-    <span><b>✦</b> DIGITAL EXPERIENCES</span>
-    <span><b>✦</b> BRAND IDENTITY</span>
-    <span><b>✦</b> INNOVATION</span>
-  </div>
-</div>
-
-<!-- SERVICES SECTION -->
-
-<section class="section" id="services">
-
-  <div class="section-heading reveal">
-    <div class="eyebrow">WHAT WE DO / 001</div>
-
-    <h2>
-      Digital solutions.<br>
-      <span class="gradient-text">Real possibilities.</span>
-    </h2>
-
-    <p>
-      We bring design, technology and strategy together to create
-      digital experiences that help ideas grow.
-    </p>
-  </div>
-
-  <div class="service-grid">
-
-    <article class="service-card reveal" style="--accent:#c8ff59">
-      <div class="service-icon">⌘</div>
-      <small>01 / DEVELOPMENT</small>
-      <h3>Web Development</h3>
-      <p>
-        Modern, responsive and functional websites built to give
-        your brand a strong digital presence.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-    <article class="service-card reveal delay-1" style="--accent:#50e7ff">
-      <div class="service-icon">◈</div>
-      <small>02 / EXPERIENCE</small>
-      <h3>UI / UX Design</h3>
-      <p>
-        Thoughtful interfaces and smooth user journeys that make
-        digital products easier to use.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-    <article class="service-card reveal delay-2" style="--accent:#ff70c8">
-      <div class="service-icon">✳</div>
-      <small>03 / IDENTITY</small>
-      <h3>Brand Identity</h3>
-      <p>
-        Distinctive visual direction that helps businesses
-        communicate their personality and purpose.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-    <article class="service-card reveal" style="--accent:#a98aff">
-      <div class="service-icon">⌁</div>
-      <small>04 / SOLUTIONS</small>
-      <h3>Digital Solutions</h3>
-      <p>
-        Custom digital experiences designed around your goals,
-        processes and audience.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-    <article class="service-card reveal delay-1" style="--accent:#ffbd80">
-      <div class="service-icon">◎</div>
-      <small>05 / STRATEGY</small>
-      <h3>Digital Consultation</h3>
-      <p>
-        Explore your ideas, identify opportunities and plan
-        your next digital move.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-    <article class="service-card reveal delay-2" style="--accent:#7cf5ba">
-      <div class="service-icon">↗</div>
-      <small>06 / GROWTH</small>
-      <h3>Business Support</h3>
-      <p>
-        Practical digital thinking to help businesses
-        strengthen their online presence.
-      </p>
-      <a href="services.html" class="service-link">DISCOVER MORE ↗</a>
-    </article>
-
-  </div>
-</section>
-
-<!-- PORTFOLIO SECTION -->
-
-<section class="work-section">
-<section class="section">
-
-  <div class="section-heading reveal">
-    <div class="eyebrow">SELECTED CONCEPTS / 002</div>
-
-    <h2>
-      Ideas deserve<br>
-      <span class="gradient-text">beautiful execution.</span>
-    </h2>
-
-    <p>
-      A glimpse of the kinds of digital experiences and visual
-      directions we love creating.
-    </p>
-  </div>
-
-  <div class="work-grid">
-
-    <article class="work-card reveal">
-      <div class="work-visual visual-one">
-        <div class="mockup">
-          <div class="mockup-bar"></div>
-          <div class="mockup-title">Create. Explore.</div>
-          <div class="mockup-line"></div>
-          <div class="mockup-line short"></div>
-          <div class="mockup-button"></div>
-        </div>
-      </div>
-
-      <div class="work-info">
-        <small>WEB EXPERIENCE / CONCEPT</small>
-        <h3>Creative Studio</h3>
-        <p>
-          A bold digital direction for a modern creative brand.
-        </p>
-      </div>
-    </article>
-
-    <article class="work-card reveal delay-1">
-      <div class="work-visual visual-two">
-        <div class="mockup">
-          <div class="mockup-bar" style="background:#50e7ff"></div>
-          <div class="mockup-title">Your next move.</div>
-          <div class="mockup-line"></div>
-          <div class="mockup-line short"></div>
-          <div class="mockup-button" style="background:#50e7ff"></div>
-        </div>
-      </div>
-
-      <div class="work-info">
-        <small>BUSINESS PLATFORM / CONCEPT</small>
-        <h3>Digital Business</h3>
-        <p>
-          A clean and confident interface for a business-focused platform.
-        </p>
-      </div>
-    </article>
-
-    <article class="work-card reveal">
-      <div class="work-visual visual-three">
-        <div class="mockup">
-          <div class="mockup-bar"></div>
-          <div class="mockup-title">Think naturally.</div>
-          <div class="mockup-line"></div>
-          <div class="mockup-line short"></div>
-          <div class="mockup-button"></div>
-        </div>
-      </div>
-
-      <div class="work-info">
-        <small>BRAND EXPERIENCE / CONCEPT</small>
-        <h3>Modern Lifestyle</h3>
-        <p>
-          A fresh visual language built around simplicity and clarity.
-        </p>
-      </div>
-    </article>
-
-    <article class="work-card reveal delay-1">
-      <div class="work-visual visual-four">
-        <div class="mockup">
-          <div class="mockup-bar" style="background:#ff70c8"></div>
-          <div class="mockup-title">Made to stand out.</div>
-          <div class="mockup-line"></div>
-          <div class="mockup-line short"></div>
-          <div class="mockup-button" style="background:#ff70c8"></div>
-        </div>
-      </div>
-
-      <div class="work-info">
-        <small>CREATIVE DIRECTION / CONCEPT</small>
-        <h3>Digital Showcase</h3>
-        <p>
-          An expressive presentation for ideas that deserve attention.
-        </p>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="work-disclaimer">
-    These are illustrative design concepts, not claims of completed
-    client projects. Visit our Portfolio page for more information.
-  </p>
-
-  <div style="margin-top:30px">
-    <a href="portfolio.html" class="btn-outline">
-      EXPLORE PORTFOLIO ↗
-    </a>
-  </div>
-
-</section>
-</section>
-  </main>
-  
-<style>
-
-/* GLOBAL SECTION STYLING */
-
-.section {
-  max-width:1250px;
-  margin:auto;
-  padding:110px 6%;
-}
-
-.section-heading {
-  max-width:650px;
-  margin-bottom:55px;
-}
-
-.section-heading .eyebrow {
-  margin-bottom:18px;
-}
-
-.section-heading h2 {
-  font:700 clamp(36px,5vw,59px)/1.1 var(--heading);
-  letter-spacing:-2.5px;
-}
-
-.section-heading p {
+.marquee-track span{
+  font:12px var(--mono);
   color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-  max-width:520px;
-  margin-top:20px;
+  letter-spacing:3px;
+  padding:0 35px;
+  white-space:nowrap;
 }
-
-/* REVEAL ANIMATIONS */
-
-.reveal {
-  opacity:0;
-  transform:translateY(35px);
-  transition:opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-.delay-1 { transition-delay:.15s; }
-.delay-2 { transition-delay:.3s; }
-.delay-3 { transition-delay:.45s; }
+.marquee-track b{color:var(--lime);margin-right:35px}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* SERVICES */
 
-.service-grid {
+.services-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:17px;
 }
-
-.service-card {
+.service-card{
   position:relative;
-  min-height:280px;
-  padding:30px 25px;
+  background:linear-gradient(145deg,rgba(22,25,45,.9),rgba(12,14,27,.9));
   border:1px solid var(--border);
-  background:linear-gradient(145deg,#15182a,#0e1020);
-  overflow:hidden;
+  padding:30px 25px;
+  min-height:250px;
+  border-radius:10px;
   transition:.4s;
+  overflow:hidden;
 }
-
-.service-card::before {
+.service-card:before{
   content:"";
   position:absolute;
-  inset:0;
-  background:radial-gradient(circle at top right,var(--accent),transparent 65%);
-  opacity:.08;
+  width:150px;height:150px;
+  right:-90px;bottom:-90px;
+  border-radius:50%;
+  background:var(--glow,var(--purple));
+  filter:blur(65px);
+  opacity:.12;
   transition:.4s;
 }
-
-.service-card:hover {
-  transform:translateY(-9px);
-  border-color:var(--accent);
-  box-shadow:0 20px 45px #0005;
+.service-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(200,255,89,.35);
+}
+.service-card:hover:before{opacity:.3}
+.service-icon{
+  font-size:25px;
+  margin-bottom:28px;
+  display:block;
+}
+.service-number{font:10px var(--mono);color:var(--lime)}
+.service-card h3{font:600 21px var(--heading);margin:12px 0}
+.service-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.service-link{
+  display:inline-block;
+  margin-top:20px;
+  font:10px var(--mono);
+  color:var(--lime);
 }
 
-.service-card:hover::before { opacity:.18; }
+/* FEATURE */
 
-.service-icon {
-  position:relative;
+.feature{
+  padding:100px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(110deg,rgba(155,120,255,.07),transparent 50%,rgba(80,231,255,.04));
+}
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.feature h2{
+  font:600 clamp(35px,5vw,58px)/1.1 var(--heading);
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+.feature p{color:var(--muted);line-height:1.9;margin-bottom:25px}
+.feature-visual{
+  min-height:340px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(145deg,#171a30,#0e1020);
   display:grid;
   place-items:center;
-  width:48px;
-  height:48px;
-  margin-bottom:27px;
-  color:var(--accent);
-  border:1px solid var(--accent);
-  border-radius:12px;
-  font-size:24px;
-}
-
-.service-card small {
   position:relative;
-  color:var(--accent);
-  font:9px var(--mono);
-  letter-spacing:1.5px;
+  overflow:hidden;
 }
-
-.service-card h3 {
-  position:relative;
-  margin:12px 0;
-  font:600 21px var(--heading);
+.feature-visual:before{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border-radius:50%;
+  background:var(--purple);
+  filter:blur(100px);
+  opacity:.3;
 }
-
-.service-card p {
+.feature-symbol{
   position:relative;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
-.service-link {
-  position:relative;
-  display:inline-block;
-  margin-top:22px;
-  color:var(--accent);
-  font:9px var(--mono);
-  letter-spacing:1px;
+  font:700 clamp(80px,15vw,160px) var(--heading);
+  color:transparent;
+  -webkit-text-stroke:1px rgba(200,255,89,.8);
+  text-shadow:0 0 50px rgba(155,120,255,.25);
 }
 
 /* PORTFOLIO */
 
-.work-section {
-  background:linear-gradient(180deg,transparent,#111323 25%,#111323 75%,transparent);
-}
-
-.work-grid {
+.portfolio-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
 }
-
-.work-card {
+.project-card{
+  background:var(--surface);
   border:1px solid var(--border);
-  background:#101222;
+  border-radius:12px;
   overflow:hidden;
   transition:.4s;
 }
-
-.work-card:hover {
-  transform:translateY(-7px);
-  border-color:#ffffff45;
-}
-
-.work-visual {
-  height:270px;
-  display:grid;
-  place-items:center;
-  position:relative;
-  overflow:hidden;
-}
-
-.visual-one {
-  background:radial-gradient(circle at 30% 30%,#6950a9,#19152e 65%);
-}
-
-.visual-two {
-  background:radial-gradient(circle at 70% 25%,#1c7786,#101c31 65%);
-}
-
-.visual-three {
-  background:radial-gradient(circle at 35% 35%,#78603b,#211b19 65%);
-}
-
-.visual-four {
-  background:radial-gradient(circle at 65% 30%,#923b78,#21142d 65%);
-}
-
-.mockup {
-  width:68%;
-  max-width:320px;
-  min-height:175px;
-  padding:17px;
-  background:rgba(10,12,24,.83);
-  border:1px solid #ffffff35;
-  border-radius:9px;
-  box-shadow:0 25px 50px #0007;
-  transform:rotate(-4deg);
-  transition:.5s;
-}
-
-.work-card:nth-child(even) .mockup {
-  transform:rotate(4deg);
-}
-
-.work-card:hover .mockup {
-  transform:rotate(0) scale(1.06);
-}
-
-.mockup-bar {
-  height:5px;
-  width:38px;
-  background:var(--lime);
-  border-radius:10px;
-  margin-bottom:25px;
-}
-
-.mockup-title {
-  font:700 clamp(17px,3vw,25px) var(--heading);
-  margin-bottom:15px;
-}
-
-.mockup-line {
-  width:85%;
-  height:5px;
-  border-radius:5px;
-  background:#ffffff30;
-  margin:9px 0;
-}
-
-.mockup-line.short { width:55%; }
-
-.mockup-button {
-  width:75px;
-  height:19px;
-  background:var(--lime);
-  border-radius:3px;
-  margin-top:20px;
-}
-
-.work-info {
-  padding:23px;
-}
-
-.work-info small {
-  color:var(--lime);
-  font:9px var(--mono);
-  letter-spacing:1px;
-}
-
-.work-info h3 {
-  margin:12px 0 8px;
-  font:600 21px var(--heading);
-}
-
-.work-info p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
-.work-disclaimer {
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.7;
-  margin-top:25px;
-}
-
-/* DEVELOPER SHOWCASE */
-
-.skills-section {
-  position:relative;
-  overflow:hidden;
-  background:#0c0e1c;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-
-.skills-inner {
-  max-width:1250px;
-  margin:auto;
-  padding:110px 6%;
-}
-
-.skills-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
+.project-card:hover{transform:translateY(-7px);border-color:rgba(155,120,255,.5)}
+.project-art{
+  height:250px;
+  padding:25px;
+  display:flex;
   align-items:center;
-  gap:65px;
-}
-
-.skills-intro h2 {
-  font:700 clamp(37px,5vw,58px)/1.1 var(--heading);
-  letter-spacing:-2px;
-}
-
-.skills-intro p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-  margin-top:20px;
-  max-width:480px;
-}
-
-.skill-list {
-  display:grid;
-  gap:25px;
-}
-
-.skill-top {
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:10px;
-  font:10px var(--mono);
-}
-
-.skill-top span:last-child {
-  color:var(--lime);
-}
-
-.skill-track {
-  height:6px;
-  background:#ffffff12;
-  border-radius:20px;
+  justify-content:center;
+  position:relative;
   overflow:hidden;
+  background:linear-gradient(135deg,rgba(155,120,255,.2),rgba(80,231,255,.08));
 }
-
-.skill-fill {
-  height:100%;
-  width:0;
-  border-radius:20px;
-  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--lime));
-  transition:width 1.5s ease;
+.project-art.alt{
+  background:linear-gradient(135deg,rgba(200,255,89,.12),rgba(255,112,200,.12));
 }
-
-.skills-section.visible .skill-fill {
-  width:var(--level);
+.project-window{
+  width:85%;
+  height:175px;
+  background:#111323;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;
+  padding:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  transform:rotate(-3deg);
+  transition:.4s;
 }
-
-.tech-stack {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:35px;
-}
-
-.tech-stack span {
-  padding:11px 14px;
-  border:1px solid var(--border);
-  color:#d7d9e8;
-  font:9px var(--mono);
-  transition:.3s;
-}
-
-.tech-stack span:hover {
-  color:var(--lime);
-  border-color:var(--lime);
-  transform:translateY(-3px);
-}
+.project-card:hover .project-window{transform:rotate(0) scale(1.03)}
+.project-window.alt-window{transform:rotate(3deg)}
+.project-line{height:5px;background:#363a55;border-radius:5px;margin:8px 0;width:70%}
+.project-line.big{height:22px;width:55%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.project-line.lime{background:var(--lime);width:35%;height:12px}
+.project-blocks{display:flex;gap:8px;margin-top:17px}
+.project-blocks i{height:55px;flex:1;border-radius:4px;background:rgba(155,120,255,.3)}
+.project-info{padding:22px}
+.project-info small{color:var(--lime);font:10px var(--mono)}
+.project-info h3{font:600 21px var(--heading);margin:9px 0}
+.project-info p{color:var(--muted);font-size:13px;line-height:1.7}
 
 /* PROCESS */
 
-.process-section {
-  max-width:1250px;
-  margin:auto;
-  padding:110px 6%;
+.process-section{
+  padding:105px 0;
+  background:rgba(255,255,255,.012);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
 }
-
-.process-grid {
+.process-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:15px;
 }
-
-.process-card {
-  padding:28px 20px;
-  border-top:1px solid var(--lime);
-  background:linear-gradient(180deg,#171a2b,#0b0d19);
-  transition:.4s;
+.process-card{
+  padding:25px 20px;
+  border-top:1px solid rgba(200,255,89,.45);
+  background:linear-gradient(180deg,rgba(200,255,89,.035),transparent);
 }
+.process-card small{font:10px var(--mono);color:var(--lime)}
+.process-card h3{font:600 20px var(--heading);margin:22px 0 12px}
+.process-card p{font-size:13px;line-height:1.8;color:var(--muted)}
 
-.process-card:hover {
-  transform:translateY(-7px);
-  background:#1a1e32;
-}
+/* ABOUT */
 
-.process-card small {
-  color:var(--lime);
-  font:9px var(--mono);
-  letter-spacing:1px;
-}
-
-.process-card h3 {
-  font:600 19px var(--heading);
-  margin:20px 0 12px;
-}
-
-.process-card p {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-}
-
-/* ABOUT INTRO */
-
-.about-banner {
-  max-width:1250px;
-  margin:30px auto 100px;
-  padding:0 6%;
-}
-
-.about-box {
-  position:relative;
+.about-banner{padding:110px 0}
+.about-box{
   padding:65px;
-  border:1px solid var(--border);
+  border:1px solid rgba(155,120,255,.25);
+  border-radius:15px;
   background:
-    radial-gradient(circle at 90% 10%,#9b78ff24,transparent 35%),
-    linear-gradient(120deg,#171a2e,#101222);
-  overflow:hidden;
+    radial-gradient(ellipse at 100% 0%,rgba(155,120,255,.13),transparent 45%),
+    linear-gradient(135deg,#111323,#0c0e1d);
 }
-
-.about-box::after {
-  content:"N";
-  position:absolute;
-  right:20px;
-  bottom:-110px;
-  color:#ffffff06;
-  font:700 350px var(--heading);
-  pointer-events:none;
-}
-
-.about-box h2 {
-  position:relative;
-  z-index:1;
-  font:700 clamp(32px,5vw,55px)/1.12 var(--heading);
-  max-width:750px;
+.about-box h2{
+  font:600 clamp(34px,5vw,55px)/1.15 var(--heading);
   letter-spacing:-2px;
+  max-width:800px;
+  margin-bottom:22px;
 }
+.about-box p{max-width:700px;color:var(--muted);line-height:1.9;margin-bottom:28px}
 
-.about-box p {
-  position:relative;
-  z-index:1;
-  color:var(--muted);
-  max-width:600px;
-  font-size:13px;
-  line-height:1.9;
-  margin:20px 0 27px;
-}
+/* CTA */
 
-/* CONTACT CALL TO ACTION */
-
-.cta-section {
-  padding:90px 6%;
+.cta-section{
   text-align:center;
-  border-top:1px solid var(--border);
-  background:
-    radial-gradient(ellipse at center,#8b6dff1b,transparent 65%);
+  padding:100px 20px 120px;
+  background:radial-gradient(ellipse at center,rgba(155,120,255,.12),transparent 65%);
 }
-
-.cta-section .eyebrow { margin-bottom:20px; }
-
-.cta-section h2 {
-  font:700 clamp(40px,7vw,75px)/1.05 var(--heading);
-  letter-spacing:-3px;
+.cta-section h2{
+  font:700 clamp(43px,7vw,75px)/1.08 var(--heading);
+  letter-spacing:-4px;
+  margin-bottom:20px;
 }
-
-.cta-section p {
-  max-width:500px;
-  margin:22px auto 30px;
+.cta-section p{
   color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
+  max-width:530px;
+  line-height:1.8;
+  margin:0 auto 30px;
 }
 
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--border);
+  padding:55px 0 25px;
+  background:rgba(5,6,15,.65);
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+  padding-bottom:40px;
+}
+.footer-brand{max-width:300px}
+.footer-brand p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:15px}
+.footer-links h4{font:11px var(--mono);color:var(--lime);margin-bottom:18px}
+.footer-links a{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0;
+  transition:.3s;
+}
+.footer-links a:hover{color:var(--lime)}
+.footer-bottom{
+  padding-top:23px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font:10px var(--mono);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .nav-links{gap:17px}
+  .hero-grid{gap:35px}
+  .hero h1{letter-spacing:-3px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid{gap:35px}
+}
+@media(max-width:700px){
+  .navbar{padding:16px 5%}
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;
+    top:72px;
+    left:5%;
+    right:5%;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:#111323;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px;border-bottom:1px solid var(--border)}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-contact{text-align:center;margin-top:8px}
+  .hero{padding-top:130px}
+  .hero-grid{grid-template-columns:1fr;gap:65px}
+  .hero h1{font-size:clamp(48px,13vw,70px)}
+  .hero-visual{max-width:520px;margin:auto;width:100%}
+  .orbit{width:300px;height:300px}
+  .chip-one{right:0}
+  .chip-two{left:0}
+  .section{padding:80px 0}
+  .feature-grid{grid-template-columns:1fr}
+  .feature-visual
+{min-height:260px}
+  .portfolio-grid{grid-template-columns:1fr}
+  .about-box{padding:35px 25px}
+  .footer-top{gap:30px}
+
+  .nx-intro{padding:75px 5% 55px}
+  .nx-intro-top{top:17px}
+  .nx-intro-version{display:none}
+  .nx-intro-heading{margin-bottom:25px}
+  .nx-workspace{grid-template-columns:1fr;gap:12px}
+  .nx-code-content{min-height:180px;font-size:9px}
+  .nx-preview-screen{min-height:235px}
+  .nx-site-content{padding-top:25px}
+  .nx-site-title{font-size:43px}
+  .nx-intro-bottom{grid-template-columns:1fr;gap:15px}
+  .nx-build-info{justify-content:center}
+  .nx-progress-area{max-width:100%}
+  .nx-intro-heading h2{font-size:34px}
+}
+
+@media(max-width:480px){
+  .services-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-card{padding:20px 13px}
+  .process-card h3{font-size:17px}
+  .process-card p{font-size:12px}
+  .mock-site{padding:15px}
+  .mock-hero{padding:22px 15px}
+  .floating-chip{font-size:9px;padding:9px 11px}
+  .cta-section h2{letter-spacing:-2px}
+}
+
+@media(max-height:720px) and (min-width:701px){
+  .nx-intro{padding-top:60px;padding-bottom:25px}
+  .nx-intro-heading{margin-bottom:18px}
+  .nx-intro-heading h2{font-size:36px}
+  .nx-code-content{min-height:220px}
+  .nx-preview-screen{min-height:220px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+
+  .reveal{opacity:1;transform:none}
+
+  .nx-intro *,
+  .nx-intro *::before,
+  .nx-intro *::after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
+</head>
 
-<!-- DEVELOPER SKILLS SHOWCASE -->
+<body class="intro-active">
 
-<section class="skills-section reveal" id="expertise">
-  <div class="skills-inner">
+<div class="ambient"></div>
+<div class="noise"></div>
+<canvas id="particles"></canvas>
 
-    <div class="skills-layout">
+<!-- NEXORA LIVE INTRO -->
 
-      <div class="skills-intro">
-        <div class="eyebrow">BEHIND THE DIGITAL / 003</div>
+<div id="intro" class="nx-intro">
 
-        <h2>
-          Technology meets<br>
-          <span class="gradient-text">imagination.</span>
-        </h2>
+  <div class="nx-intro-grid"></div>
+  <div class="nx-intro-glow"></div>
 
-        <p>
-          Great digital experiences are built with more than code.
-          They require curiosity, creative thinking, attention to detail
-          and a passion for solving problems.
-        </p>
+  <div class="nx-intro-top">
+    <div class="nx-intro-logo">NEXORA<span>.</span></div>
+    <div class="nx-intro-version">DIGITAL EXPERIENCE / 001</div>
+    <div class="nx-live-status"><i></i> SYSTEM ONLINE</div>
+  </div>
 
-        <div class="tech-stack">
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>JAVASCRIPT</span>
-          <span>RESPONSIVE DESIGN</span>
-          <span>UI / UX</span>
-          <span>GITHUB</span>
+  <div class="nx-intro-main">
+
+    <div class="nx-intro-heading">
+      <span>CREATIVITY MEETS TECHNOLOGY</span>
+      <h2>Something extraordinary<br>is taking <em>shape.</em></h2>
+    </div>
+
+    <div class="nx-workspace">
+
+      <div class="nx-editor">
+        <div class="nx-editor-top">
+          <div class="nx-window-dots"><i></i><i></i><i></i></div>
+          <span>index.html</span>
+          <small>HTML / CSS / JS</small>
+        </div>
+
+        <div class="nx-code-content">
+          <div class="nx-code-row"><b>01</b><span class="nx-purple">&lt;!DOCTYPE html&gt;</span></div>
+          <div class="nx-code-row"><b>02</b><span class="nx-purple">&lt;html&gt;</span></div>
+          <div class="nx-code-row"><b>03</b><span class="nx-purple">&lt;head&gt;</span></div>
+          <div class="nx-code-row"><b>04</b><span>&nbsp;&nbsp;&lt;title&gt;<span class="nx-lime">NEXORA</span>&lt;/title&gt;</span></div>
+          <div class="nx-code-row"><b>05</b><span>&nbsp;&nbsp;&lt;style&gt;</span></div>
+          <div class="nx-code-row"><b>06</b><span>&nbsp;&nbsp;<span class="nx-cyan">.experience</span> {</span></div>
+          <div class="nx-code-row"><b>07</b><span>&nbsp;&nbsp;&nbsp;&nbsp;color: <span class="nx-pink">#c8ff59</span>;</span></div>
+          <div class="nx-code-row"><b>08</b><span>&nbsp;&nbsp;&nbsp;&nbsp;design: <span class="nx-purple">exceptional</span>;</span></div>
+          <div class="nx-code-row"><b>09</b><span>&nbsp;&nbsp;}</span></div>
+          <div class="nx-code-row"><b>10</b><span>&nbsp;&nbsp;&lt;/style&gt;</span></div>
+          <div class="nx-code-row"><b>11</b><span>&lt;/head&gt;</span></div>
+          <div class="nx-code-row"><b>12</b><span class="nx-lime">&lt;!-- BUILDING SOMETHING NEW --&gt;</span></div>
+          <div class="nx-code-row"><b>13</b><span class="nx-purple">&lt;/html&gt;</span></div>
+        </div>
+
+        <div class="nx-editor-bottom">
+          <span><i></i> COMPILING EXPERIENCE</span>
+          <span id="nxCompile">0%</span>
         </div>
       </div>
 
-      <div class="skill-list">
-
-        <div class="skill">
-          <div class="skill-top">
-            <span>CREATIVE DEVELOPMENT</span>
-            <span>✦</span>
-          </div>
-          <div class="skill-track">
-            <div class="skill-fill" style="--level:92%"></div>
-          </div>
+      <div class="nx-preview">
+        <div class="nx-preview-top">
+          <div class="nx-browser-dots"><i></i><i></i><i></i></div>
+          <div class="nx-url">https://nexora.digital</div>
+          <span class="nx-preview-live">LIVE</span>
         </div>
 
-        <div class="skill">
-          <div class="skill-top">
-            <span>VISUAL DESIGN</span>
-            <span>✦</span>
-          </div>
-          <div class="skill-track">
-            <div class="skill-fill" style="--level:88%"></div>
-          </div>
-        </div>
+        <div class="nx-preview-screen" id="nxPreview">
 
-        <div class="skill">
-          <div class="skill-top">
-            <span>INTERACTIVE EXPERIENCES</span>
-            <span>✦</span>
+          <div class="nx-site-nav">
+            <div class="nx-site-logo">NEXORA<span>.</span></div>
+            <div class="nx-site-links"><i></i><i></i><i></i></div>
           </div>
-          <div class="skill-track">
-            <div class="skill-fill" style="--level:90%"></div>
-          </div>
-        </div>
 
-        <div class="skill">
-          <div class="skill-top">
-            <span>RESPONSIVE DESIGN</span>
-            <span>✦</span>
-          </div>
-          <div class="skill-track">
-            <div class="skill-fill" style="--level:95%"></div>
-          </div>
-        </div>
+          <div class="nx-site-content">
+            <div class="nx-site-tag">THE FUTURE STARTS HERE</div>
 
+            <div class="nx-site-title">
+              <span>Think</span>
+              <span class="nx-site-highlight">Beyond.</span>
+            </div>
+
+            <div class="nx-site-line"></div>
+            <div class="nx-site-line short"></div>
+
+            <div class="nx-site-button">EXPLORE <span>↗</span></div>
+
+            <div class="nx-site-blocks">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+
+          <div class="nx-preview-cursor"></div>
+          <div class="nx-preview-scan"></div>
+        </div>
       </div>
 
     </div>
+
+    <div class="nx-intro-bottom">
+      <div class="nx-build-info">
+        <span>DESIGN</span><i></i>
+        <span>DEVELOPMENT</span><i></i>
+        <span>EXPERIENCE</span>
+      </div>
+
+      <div class="nx-progress-area">
+        <div class="nx-progress-track">
+          <div id="nxProgress"></div>
+        </div>
+        <span id="nxProgressText">PREPARING YOUR EXPERIENCE</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nx-final-reveal" id="nxFinalReveal">
+    <div class="nx-final-small">WELCOME TO THE NEXT DIMENSION</div>
+    <div class="nx-final-logo">NEXORA<span>.</span></div>
+    <div class="nx-final-line"></div>
+    <p>THINK BIGGER. BUILD SMARTER. GO BEYOND.</p>
+  </div>
+
+  <button id="skipIntro" class="nx-skip">SKIP INTRO ↗</button>
+
+</div>
+
+<!-- HEADER -->
+
+<header id="header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">NEXORA<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html" class="nav-contact">Let's Talk ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-copy-wrap reveal">
+      <div class="eyebrow">INDEPENDENT DIGITAL CREATIVE STUDIO / 001</div>
+
+      <h1>
+        Think bigger.<br>
+        Build <span class="gradient-text">beyond.</span>
+      </h1>
+
+      <p class="hero-copy">
+        We turn ambitious ideas into meaningful digital experiences.
+        From distinctive design to carefully developed websites,
+        NEXORA helps businesses move confidently into the digital future.
+      </p>
+
+      <div class="hero-actions">
+        <a href="contact.html" class="btn-primary">START A PROJECT ↗</a>
+        <a href="services.html" class="btn-outline">EXPLORE WHAT WE DO</a>
+      </div>
+
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        CREATIVE THINKING. PURPOSEFUL DEVELOPMENT.
+      </div>
+    </div>
+
+    <div class="hero-visual reveal delay-2">
+      <div class="orbit"></div>
+      <div class="floating-chip chip-one">✦ DESIGN SYSTEM ACTIVE</div>
+      <div class="floating-chip chip-two">⌘ DEVELOPMENT READY</div>
+
+      <div class="hero-card">
+        <div class="card-top">
+          <div class="card-lights"><i></i><i></i><i></i></div>
+          <span>LIVE PREVIEW / NEXORA</span>
+        </div>
+
+        <div class="mock-site">
+          <div class="mock-nav">
+            <div class="mock-logo">NEXORA<span>.</span></div>
+            <div class="mock-menu"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="mock-hero">
+            <div class="mock-tag">DIGITAL EXPERIENCES</div>
+            <div class="mock-title">Ideas become <span>reality.</span></div>
+            <div class="mock-description"></div>
+            <div class="mock-description short"></div>
+            <div class="mock-button"></div>
+          </div>
+
+          <div class="mock-cards">
+            <div class="mock-mini"></div>
+            <div class="mock-mini"></div>
+            <div class="mock-mini"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>CREATIVE DESIGN <b>✦</b></span>
+    <span>WEB DEVELOPMENT <b>✦</b></span>
+    <span>DIGITAL EXPERIENCES <b>✦</b></span>
+    <span>BRAND IDENTITY <b>✦</b></span>
+    <span>CREATIVE DESIGN <b>✦</b></span>
+    <span>WEB DEVELOPMENT <b>✦</b></span>
+    <span>DIGITAL EXPERIENCES <b>✦</b></span>
+    <span>BRAND IDENTITY <b>✦</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">WHAT WE BRING TO THE TABLE / 002</div>
+      <h2>Digital thinking.<br><span class="gradient-text">Real-world impact.</span></h2>
+      <p>
+        Great digital work is more than how something looks.
+        It is how it works, how it feels and what it makes possible.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card reveal" style="--glow:var(--purple)">
+        <span class="service-icon">✳</span>
+        <div class="service-number">01 / DESIGN</div>
+        <h3>Website Design</h3>
+        <p>Distinctive digital interfaces shaped around your brand, audience and business goals.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal delay-1" style="--glow:var(--cyan)">
+        <span class="service-icon">⌘</span>
+        <div class="service-number">02 / DEVELOPMENT</div>
+        <h3>Web Development</h3>
+        <p>Responsive, carefully structured websites built to perform across modern devices.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal delay-2" style="--glow:var(--pink)">
+        <span class="service-icon">◈</span>
+        <div class="service-number">03 / EXPERIENCE</div>
+        <h3>UI / UX Experiences</h3>
+        <p>Thoughtful user journeys and interactions that make digital products easier to use.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal" style="--glow:var(--lime)">
+        <span class="service-icon">✧</span>
+        <div class="service-number">04 / IDENTITY</div>
+        <h3>Branding & Identity</h3>
+        <p>Visual direction that gives your business a recognisable and consistent presence.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal delay-1" style="--glow:var(--cyan)">
+        <span class="service-icon">◎</span>
+        <div class="service-number">05 / OPTIMISATION</div>
+        <h3>Website Refinement</h3>
+        <p>Improve existing websites with clearer layouts, better responsiveness and refined details.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal delay-2" style="--glow:var(--purple)">
+        <span class="service-icon">✦</span>
+        <div class="service-number">06 / CUSTOM</div>
+        <h3>Digital Solutions</h3>
+        <p>Purpose-built digital features and creative solutions designed around your needs.</p>
+        <a href="services.html" class="service-link">EXPLORE SERVICE ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE -->
+
+<section class="feature">
+  <div class="container feature-grid">
+
+    <div class="reveal">
+      <div class="eyebrow">MORE THAN JUST A WEBSITE / 003</div>
+      <h2>Built with purpose.<br><span class="gradient-text">Designed to move.</span></h2>
+      <p>
+        Every detail matters. We bring creative direction and
+        development together to create digital experiences that
+        look considered, feel intuitive and support real objectives.
+      </p>
+      <a href="about.html" class="btn-outline">GET TO KNOW NEXORA ↗</a>
+    </div>
+
+    <div class="feature-visual reveal delay-2">
+      <div class="feature-symbol">N.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">SELECTED CREATIVE DIRECTION / 004</div>
+      <h2>Ideas take shape.<br><span class="gradient-text">Experiences take flight.</span></h2>
+      <p>
+        A glimpse into the kind of thoughtful, modern digital
+        experiences we aim to create.
+      </p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <article class="project-card reveal">
+        <div class="project-art">
+          <div class="project-window">
+            <div class="card-lights"><i></i><i></i><i></i></div>
+            <div class="project-line big"></div>
+            <div class="project-line"></div>
+            <div class="project-line" style="width:48%"></div>
+            <div class="project-blocks"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <small>WEB EXPERIENCE / CONCEPT</small>
+          <h3>Modern Digital Presence</h3>
+          <p>A clean and confident digital direction for a growing brand.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1">
+        <div class="project-art alt">
+          <div class="project-window alt-window">
+            <div class="card-lights"><i></i><i></i><i></i></div>
+            <div class="project-line lime"></div>
+            <div class="project-line" style="width:85%"></div>
+            <div class="project-line" style="width:60%"></div>
+            <div class="project-blocks"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <small>INTERFACE / CONCEPT</small>
+          <h3>Purposeful User Experience</h3>
+          <p>A structured interface that balances visual character and clarity.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px" class="reveal">
+      <a href="portfolio.html" class="btn-outline">VIEW PORTFOLIO ↗</a>
+    </div>
+
   </div>
 </section>
 
 <!-- HOW WE WORK -->
 
 <section class="process-section">
+  <div class="container">
 
-  <div class="section-heading reveal">
-    <div class="eyebrow">THE WAY WE WORK / 004</div>
-
-    <h2>
-      From first thought<br>
-      to <span class="gradient-text">final experience.</span>
-    </h2>
-
-    <p>
-      A thoughtful process helps turn an ambitious idea into
-      something real, useful and memorable.
-    </p>
-  </div>
-
-  <div class="process-grid">
-
-    <div class="process-card reveal">
-      <small>01 / CONNECT</small>
-      <h3>We hear you.</h3>
+    <div class="section-heading reveal">
+      <div class="eyebrow">THE WAY WE WORK / 005</div>
+      <h2>From first thought<br>to <span class="gradient-text">final experience.</span></h2>
       <p>
-        Tell us about your idea, your business and what you want
-        to achieve.
+        A thoughtful process helps turn an ambitious idea into
+        something real, useful and memorable.
       </p>
     </div>
 
-    <div class="process-card reveal delay-1">
-      <small>02 / PLAN</small>
-      <h3>We explore.</h3>
-      <p>
-        We'll discuss the right direction, structure and
-        experience for your project.
-      </p>
-    </div>
+    <div class="process-grid">
 
-    <div class="process-card reveal delay-2">
-      <small>03 / CREATE</small>
-      <h3>We build.</h3>
-      <p>
-        Design, development and refinement come together
-        to bring your idea to life.
-      </p>
-    </div>
+      <div class="process-card reveal">
+        <small>01 / CONNECT</small>
+        <h3>We hear you.</h3>
+        <p>Tell us about your idea, your business and what you want to achieve.</p>
+      </div>
 
-    <div class="process-card reveal delay-3">
-      <small>04 / LAUNCH</small>
-      <h3>We move forward.</h3>
-      <p>
-        Your digital experience is ready to meet the world
-        and grow with your goals.
-      </p>
-    </div>
+      <div class="process-card reveal delay-1">
+        <small>02 / PLAN</small>
+        <h3>We explore.</h3>
+        <p>We'll discuss the right direction, structure and experience for your project.</p>
+      </div>
 
+      <div class="process-card reveal delay-2">
+        <small>03 / CREATE</small>
+        <h3>We build.</h3>
+        <p>Design, development and refinement come together to bring your idea to life.</p>
+      </div>
+
+      <div class="process-card reveal delay-3">
+        <small>04 / LAUNCH</small>
+        <h3>We move forward.</h3>
+        <p>Your digital experience is ready to meet the world and grow with your goals.</p>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <!-- ABOUT NEXORA -->
 
 <section class="about-banner">
-  <div class="about-box reveal">
+  <div class="container">
+    <div class="about-box reveal">
 
-    <div class="eyebrow">A LITTLE ABOUT NEXORA / 005</div>
+      <div class="eyebrow">A LITTLE ABOUT NEXORA / 006</div>
 
-    <h2>
-      We believe every great idea deserves a
-      <span class="gradient-text">powerful digital future.</span>
-    </h2>
+      <h2>
+        We believe every great idea deserves a
+        <span class="gradient-text">powerful digital future.</span>
+      </h2>
 
-    <p>
-      NEXORA is a creative digital brand founded by Anthony and Nicole.
-      We combine creativity, technology and forward-thinking ideas
-      to help businesses build a stronger digital presence.
-      We are also affiliated with Smart Business Resilience (SBR).
-    </p>
+      <p>
+        NEXORA is a creative digital brand bringing together
+        website design, development and forward-thinking ideas.
+        Anthony leads website design, while website development
+        is handled by our developer. Nicole supports financial
+        management and coordination, helping projects move forward.
+      </p>
 
-    <a href="about.html" class="btn-outline">
-      DISCOVER OUR STORY ↗
-    </a>
+      <a href="about.html" class="btn-outline">DISCOVER OUR STORY ↗</a>
 
+    </div>
   </div>
 </section>
 
-<!-- CONTACT CALL TO ACTION -->
+<!-- CONTACT CTA -->
 
 <section class="cta-section reveal">
-
   <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
 
   <h2>
@@ -1472,554 +1307,346 @@ button { font:inherit; }
     Tell us what you're imagining and let's explore what's possible.
   </p>
 
-  <a href="contact.html" class="btn-primary">
-    LET'S TALK ABOUT YOUR PROJECT ↗
-  </a>
+  <a href="contact.html" class="btn-primary">LET'S TALK ABOUT YOUR PROJECT ↗</a>
+</section>
 
-  </section>
-  
+</main>
+
 <!-- FOOTER -->
 
-<footer class="footer">
-  <div class="footer-inner">
+<footer>
+  <div class="container">
 
     <div class="footer-top">
 
       <div class="footer-brand">
         <a href="index.html" class="logo">NEXORA<span>.</span></a>
-
         <p>
-          Creating digital experiences that inspire,
-          connect and move businesses forward.
+          Creative thinking. Thoughtful development.
+          Digital experiences built to move your ideas forward.
         </p>
-
-        <div class="footer-social">
-          <a href="https://wa.me/2348161676666" target="_blank" rel="noopener">WA</a>
-          <a href="mailto:oketomiwo52@gmail.com">EM</a>
-          <a href="https://wa.me/447435967118" target="_blank" rel="noopener">UK</a>
-        </div>
       </div>
 
-      <div class="footer-column">
+      <div class="footer-links">
         <h4>EXPLORE</h4>
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About us</a>
       </div>
 
-      <div class="footer-column">
-        <h4>DISCOVER</h4>
+      <div class="footer-links">
+        <h4>COMPANY</h4>
+        <a href="about.html">About NEXORA</a>
         <a href="pricing.html">Pricing</a>
         <a href="contact.html">Contact</a>
-        <a href="#expertise">Our expertise</a>
-        <a href="about.html">Our story</a>
       </div>
 
-      <div class="footer-column">
+      <div class="footer-links">
         <h4>GET IN TOUCH</h4>
-        <a href="mailto:oketomiwo52@gmail.com">Nigeria email</a>
-        <a href="mailto:nicolec.blankson@gmail.com">UK email</a>
-        <a href="https://wa.me/2348161676666" target="_blank" rel="noopener">Nigeria WhatsApp</a>
-        <a href="https://wa.me/447435967118" target="_blank" rel="noopener">UK WhatsApp</a>
+        <a href="mailto:oketomiwo52@gmail.com">Email NEXORA</a>
+        <a href="https://wa.me/2348161676666" target="_blank" rel="noopener noreferrer">WhatsApp Nigeria</a>
+        <a href="https://wa.me/447435967118" target="_blank" rel="noopener noreferrer">WhatsApp UK</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
       <span>© <span id="year"></span> NEXORA. ALL RIGHTS RESERVED.</span>
-      <span>DESIGNED WITH <b>♥</b> AND BUILT WITH PURPOSE.</span>
-      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a>
+      <span>THINK BIGGER. BUILD SMARTER. GO BEYOND.</span>
     </div>
 
   </div>
 </footer>
 
-<style>
-
-/* FOOTER */
-
-.footer {
-  background:#070812;
-  border-top:1px solid var(--border);
-}
-
-.footer-inner {
-  max-width:1250px;
-  margin:auto;
-  padding:70px 6% 25px;
-}
-
-.footer-top {
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr 1.2fr;
-  gap:35px;
-  padding-bottom:55px;
-}
-
-.footer-brand p {
-  max-width:260px;
-  margin-top:18px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
-.footer-social {
-  display:flex;
-  gap:10px;
-  margin-top:22px;
-}
-
-.footer-social a {
-  width:37px;
-  height:37px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--border);
-  color:var(--lime);
-  font:10px var(--mono);
-  transition:.3s;
-}
-
-.footer-social a:hover {
-  background:var(--lime);
-  color:#080914;
-  transform:translateY(-4px);
-}
-
-.footer-column {
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-}
-
-.footer-column h4 {
-  color:var(--lime);
-  font:10px var(--mono);
-  letter-spacing:2px;
-  margin-bottom:8px;
-}
-
-.footer-column a {
-  width:fit-content;
-  color:var(--muted);
-  font-size:11px;
-  transition:.3s;
-}
-
-.footer-column a:hover {
-  color:var(--lime);
-  transform:translateX(4px);
-}
-
-.footer-bottom {
-  border-top:1px solid var(--border);
-  padding-top:23px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font:9px var(--mono);
-  letter-spacing:.5px;
-}
-
-.footer-bottom b { color:var(--pink); }
-
-.footer-bottom a {
-  color:var(--lime);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media(max-width:950px) {
-  .navbar { padding:17px 5%; }
-
-  .nav-links { gap:15px; }
-
-  .nav-links a { font-size:10px; }
-
-  .hero-inner { gap:30px; }
-
-  .hero h1 { letter-spacing:-2.5px; }
-
-  .service-grid { grid-template-columns:repeat(2,1fr); }
-
-  .process-grid { grid-template-columns:repeat(2,1fr); }
-
-  .footer-top { grid-template-columns:repeat(2,1fr); }
-}
-
-@media(max-width:700px) {
-
-  .announcement {
-    font-size:8px;
-    letter-spacing:1px;
-  }
-
-  .navbar {
-    padding:15px 5%;
-  }
-
-  .logo { font-size:25px; }
-
-  .nav-action { display:none; }
-
-  .menu-toggle { display:block; }
-
-  .nav-links {
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:0 6%;
-    background:rgba(8,9,20,.98);
-    border-bottom:1px solid var(--border);
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transition:max-height .4s ease,opacity .3s ease,padding .3s ease;
-  }
-
-  .nav-links.open {
-    max-height:450px;
-    opacity:1;
-    padding:12px 6% 22px;
-  }
-
-  .nav-links li a {
-    display:block;
-    padding:15px 0;
-    border-bottom:1px solid var(--border);
-    font-size:12px;
-  }
-
-  .hero {
-    padding:75px 6% 85px;
-    min-height:auto;
-  }
-
-  .hero-inner {
-    grid-template-columns:1fr;
-    gap:75px;
-  }
-
-  .hero h1 {
-    font-size:clamp(46px,12vw,68px);
-    letter-spacing:-2.5px;
-  }
-
-  .hero-copy { font-size:13px; }
-
-  .hero-meta { gap:20px; }
-
-  .hero-meta strong { font-size:16px; }
-
-  .code-window {
-    transform:none;
-  }
-
-  .code-content { font-size:10px; }
-
-  .floating-chip.one { right:0; }
-
-  .floating-chip.two { left:0; }
-
-  .section,
-  .skills-inner,
-  .process-section {
-    padding:80px 6%;
-  }
-
-  .section-heading { margin-bottom:35px; }
-
-  .section-heading h2 {
-    font-size:clamp(34px,9vw,48px);
-  }
-
-  .service-grid {
-    grid-template-columns:1fr;
-  }
-
-  .service-card { min-height:250px; }
-
-  .work-grid {
-    grid-template-columns:1fr;
-  }
-
-  .work-visual { height:230px; }
-
-  .skills-layout {
-    grid-template-columns:1fr;
-    gap:40px;
-  }
-
-  .skills-intro h2 {
-    font-size:clamp(36px,9vw,48px);
-  }
-
-  .process-grid {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .process-card { padding:23px 16px; }
-
-  .about-banner { margin:10px auto 70px; }
-
-  .about-box { padding:35px 25px; }
-
-  .about-box::after {
-    font-size:230px;
-    bottom:-70px;
-  }
-
-  .cta-section { padding:75px 6%; }
-
-  .cta-section h2 {
-    font-size:clamp(40px,11vw,60px);
-    letter-spacing:-2px;
-  }
-
-  .footer-inner { padding:55px 6% 22px; }
-
-  .footer-top {
-    grid-template-columns:1fr 1fr;
-    gap:35px 20px;
-  }
-
-  .footer-bottom {
-    flex-direction:column;
-    align-items:flex-start;
-    line-height:1.8;
-  }
-}
-
-@media(max-width:380px) {
-  .process-grid { grid-template-columns:1fr; }
-
-  .hero-buttons {
-    align-items:stretch;
-    flex-direction:column;
-  }
-
-  .hero-buttons a { width:100%; }
-
-  .footer-top { grid-template-columns:1fr; }
-}
-
-/* ACCESSIBILITY */
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    scroll-behavior:auto !important;
-    transition-duration:.01ms !important;
-  }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
-}
-
-</style>
-
 <script>
 
-/* YEAR */
+/* =================================
+   NEXORA LIVE CINEMATIC INTRO
+================================= */
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const intro = document.getElementById("intro");
+const skipIntro = document.getElementById("skipIntro");
 
-/* MOBILE NAVIGATION */
+const nxProgress = document.getElementById("nxProgress");
+const nxCompile = document.getElementById("nxCompile");
+const nxProgressText = document.getElementById("nxProgressText");
+const nxFinalReveal = document.getElementById("nxFinalReveal");
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
+let introFinished = false;
+let introStartTime = null;
+let introAnimationFrame = null;
+let introRevealTimer = null;
 
-  menuToggle.setAttribute("aria-expanded", isOpen);
-  menuToggle.textContent = isOpen ? "×" : "☰";
-});
+const introDuration = 6000;
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
+const introMessages = [
+  "PREPARING YOUR EXPERIENCE",
+  "BUILDING DIGITAL INTERFACE",
+  "DESIGN SYSTEM INITIALISED",
+  "RENDERING LIVE PREVIEW",
+  "OPTIMISING EXPERIENCE",
+  "NEXORA IS READY"
+];
 
-/* SCROLL HEADER */
+function finishIntro(){
 
-const header = document.getElementById("header");
+  if(introFinished) return;
 
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 40);
-}, { passive:true });
+  introFinished = true;
 
-/* SCROLL PROGRESS */
-
-const progress = document.getElementById("progress");
-
-window.addEventListener("scroll", () => {
-  const totalHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  const percentage = totalHeight > 0
-    ? (window.scrollY / totalHeight) * 100
-    : 0;
-
-  progress.style.width = percentage + "%";
-}, { passive:true });
-
-/* REVEAL ON SCROLL */
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold:0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  revealObserver.observe(element);
-});
-
-/* ANIMATED PARTICLE BACKGROUND */
-
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let animationFrame;
-
-function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = window.innerWidth * dpr;
-  canvas.height = window.innerHeight * dpr;
-
-  canvas.style.width = window.innerWidth + "px";
-  canvas.style.height = window.innerHeight + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  createParticles();
-}
-
-function createParticles() {
-  const count = Math.min(
-    Math.floor(window.innerWidth / 13),
-    65
-  );
-
-  particles = [];
-
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x:Math.random() * window.innerWidth,
-      y:Math.random() * window.innerHeight,
-      radius:Math.random() * 1.6 + .4,
-      speedX:(Math.random() - .5) * .35,
-      speedY:(Math.random() - .5) * .35,
-      alpha:Math.random() * .5 + .15
-    });
+  if(introAnimationFrame){
+    cancelAnimationFrame(introAnimationFrame);
   }
+
+  clearTimeout(introRevealTimer);
+
+  intro.classList.add("hide");
+  document.body.classList.remove("intro-active");
+
 }
 
-function animateParticles() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+function runIntro(timestamp){
 
-  particles.forEach((particle, index) => {
+  if(!introStartTime){
+    introStartTime = timestamp;
+  }
 
-    particle.x += particle.speedX;
-    particle.y += particle.speedY;
+    const elapsed = timestamp - introStartTime;
 
-    if (particle.x < 0 || particle.x > window.innerWidth) {
-      particle.speedX *= -1;
-    }
-
-    if (particle.y < 0 || particle.y > window.innerHeight) {
-      particle.speedY *= -1;
-    }
-
-    ctx.beginPath();
-    ctx.arc(
-      particle.x,
-      particle.y,
-      particle.radius,
-      0,
-      Math.PI * 2
+    const progress = Math.min(
+      elapsed / introDuration,
+      1
     );
 
-    ctx.fillStyle = `rgba(200,255,89,${particle.alpha})`;
-    ctx.fill();
+    const percentage = Math.round(progress * 100);
 
-    for (let j = index + 1; j < particles.length; j++) {
-      const other = particles[j];
+    nxProgress.style.width = percentage + "%";
+    nxCompile.textContent = percentage + "%";
 
-      const dx = particle.x - other.x;
-      const dy = particle.y - other.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
+    const messageIndex = Math.min(
+      Math.floor(progress * introMessages.length),
+      introMessages.length - 1
+    );
 
-      if (distance < 105) {
-        ctx.beginPath();
-        ctx.moveTo(particle.x, particle.y);
-        ctx.lineTo(other.x, other.y);
+    nxProgressText.textContent = introMessages[messageIndex];
 
-        ctx.strokeStyle =
-          `rgba(155,120,255,${.12 * (1 - distance / 105)})`;
+    if(progress < 1){
 
-        ctx.lineWidth = .6;
-        ctx.stroke();
-      }
+      introAnimationFrame = requestAnimationFrame(runIntro);
+
+    }else{
+
+      nxFinalReveal.classList.add("show");
+
+      introRevealTimer = setTimeout(()=>{
+        finishIntro();
+      },1300);
+
     }
+
+  }
+
+  requestAnimationFrame(runIntro);
+
+  // SKIP INTRO BUTTON
+
+  if(enterButton){
+
+    enterButton.addEventListener("click",()=>{
+      finishIntro();
+    });
+
+  }
+
+  // MOBILE NAVIGATION
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  if(menuToggle && navLinks){
+
+    menuToggle.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("open");
+
+      menuToggle.classList.toggle("active");
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link=>{
+
+      link.addEventListener("click",()=>{
+
+        navLinks.classList.remove("open");
+        menuToggle.classList.remove("active");
+
+      });
+
+    });
+
+  }
+
+  // SCROLL REVEAL ANIMATION
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  const revealObserver = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{
+    threshold:0.12
+  });
+
+  revealElements.forEach(element=>{
+    revealObserver.observe(element);
+  });
+
+  // ACTIVE NAVIGATION LINK
+
+  const sections = document.querySelectorAll("section[id]");
+  const navigationLinks = document.querySelectorAll(".nav-links a");
+
+  window.addEventListener("scroll",()=>{
+
+    let currentSection = "";
+
+    sections.forEach(section=>{
+
+      const sectionTop = section.offsetTop - 150;
+      const sectionHeight = section.offsetHeight;
+
+      if(
+        window.scrollY >= sectionTop &&
+        window.scrollY < sectionTop + sectionHeight
+      ){
+
+        currentSection = section.getAttribute("id");
+
+      }
+
+    });
+
+    navigationLinks.forEach(link=>{
+
+      link.classList.remove("active");
+
+      if(link.getAttribute("href") === "#" + currentSection){
+
+        link.classList.add("active");
+
+      }
+
+    });
 
   });
 
-  animationFrame = requestAnimationFrame(animateParticles);
-}
+  // PARTICLE BACKGROUND
 
-resizeCanvas();
-animateParticles();
+  const canvas = document.getElementById("particles");
+  const ctx = canvas ? canvas.getContext("2d") : null;
 
-window.addEventListener("resize", resizeCanvas);
+  let particles = [];
 
-/* ACTIVE PAGE NAVIGATION */
+  function resizeCanvas(){
 
-const currentPage =
-  window.location.pathname.split("/").pop() || "index.html";
+    if(!canvas || !ctx) return;
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  const linkPage = link.getAttribute("href");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 
-  link.classList.toggle(
-    "active",
-    linkPage === currentPage
-  );
-});
+    const count = Math.min(
+      Math.floor(window.innerWidth / 13),
+      65
+    );
 
-/* REDUCED MOTION SUPPORT */
+    particles = [];
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  cancelAnimationFrame(animationFrame);
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-}
+    for(let i = 0; i < count; i++){
+
+      particles.push({
+
+        x:Math.random() * canvas.width,
+        y:Math.random() * canvas.height,
+        radius:Math.random() * 1.6 + .4,
+        speedX:(Math.random() - .5) * .35,
+        speedY:(Math.random() - .5) * .35,
+        alpha:Math.random() * .5 + .2
+
+      });
+
+    }
+
+  }
+
+  function animateParticles(){
+
+    if(!canvas || !ctx) return;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(particle=>{
+
+      particle.x += particle.speedX;
+      particle.y += particle.speedY;
+
+      if(particle.x < 0 || particle.x > canvas.width){
+        particle.speedX *= -1;
+      }
+
+      if(particle.y < 0 || particle.y > canvas.height){
+        particle.speedY *= -1;
+      }
+
+      ctx.beginPath();
+
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle = `rgba(200,255,89,${particle.alpha})`;
+      ctx.fill();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+
+  }
+
+  window.addEventListener("resize",resizeCanvas);
+
+  resizeCanvas();
+  animateParticles();
+
+  // CURRENT YEAR
+
+  const yearElement = document.getElementById("year");
+
+  if(yearElement){
+    yearElement.textContent = new Date().getFullYear();
+  }
 
 </script>
 
 </body>
 </html>
+
+  
