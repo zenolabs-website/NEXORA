@@ -1,1076 +1,1810 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090711">
-  <meta name="description" content="Explore NEXORA's creative portfolio of website concepts, digital experiences, branding and interface design.">
-  <title>Our Portfolio — NEXORA Digital Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<meta name="description" content="Explore the NEXORA portfolio — creative website design, web development, UI/UX concepts and digital experiences.">
+<title>Our Portfolio — NEXORA</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #090711;
-      --panel: #151122;
-      --panel2: #1c162b;
-      --purple: #9b5cff;
-      --purple-light: #c09aff;
-      --lime: #d5ff72;
-      --cyan: #75e9ff;
-      --pink: #ff82c9;
-      --white: #f8f5ff;
-      --muted: #a39aaf;
-      --line: rgba(255,255,255,.10);
-      --display: "Space Grotesk", sans-serif;
-      --body: "Manrope", sans-serif;
-      --mono: "DM Mono", monospace;
-      --max: 1200px;
+<style>
+:root {
+    --bg: #080914;
+    --bg-soft: #0d1020;
+    --panel: #111323;
+    --panel-2: #171a2e;
+    --purple: #9b78ff;
+    --lime: #c8ff59;
+    --cyan: #50e7ff;
+    --pink: #ff70c8;
+    --white: #f6f7ff;
+    --muted: #969bb4;
+    --border: rgba(255,255,255,.09);
+    --gradient: linear-gradient(120deg,#9b78ff,#50e7ff,#ff70c8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--lime);
+    color: var(--bg);
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 12% 15%,rgba(155,120,255,.12),transparent 32%),
+      radial-gradient(circle at 90% 38%,rgba(80,231,255,.08),transparent 30%),
+      radial-gradient(circle at 50% 95%,rgba(255,112,200,.06),transparent 35%);
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(8,9,20,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    width: min(1180px,92%);
+    min-height: 82px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--lime);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 31px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--lime);
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--white);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-cta {
+    background: var(--lime);
+    color: var(--bg);
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(200,255,89,.2);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* GENERAL */
+
+.container {
+    width: min(1180px,90%);
+    margin: auto;
+}
+
+.section {
+    padding: 105px 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background: var(--lime);
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(32px,5vw,48px);
+    line-height: 1.12;
+    max-width: 600px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 390px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 175px 0 95px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(48px,7vw,82px);
+    line-height: .99;
+    letter-spacing: -4px;
+    margin-bottom: 27px;
+    animation: slideUp .8s both;
+}
+
+.hero-description {
+    max-width: 530px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 32px;
+    animation: slideUp .9s both;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    animation: slideUp 1s both;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: var(--bg);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(200,255,89,.2);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: grid;
+    place-items: center;
+}
+
+.visual-orb {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(155,120,255,.22),rgba(80,231,255,.06) 55%,transparent 72%);
+    filter: blur(8px);
+    animation: pulse 5s infinite alternate;
+}
+
+.showcase-window {
+    position: relative;
+    z-index: 2;
+    width: min(100%,430px);
+    padding: 13px;
+    border: 1px solid rgba(155,120,255,.3);
+    background: rgba(17,19,35,.88);
+    border-radius: 17px;
+    box-shadow: 0 25px 90px rgba(0,0,0,.4);
+    transform: rotate(-3deg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.window-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5px 13px;
+}
+
+.window-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.window-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.window-dots i:nth-child(2) { background: var(--lime); }
+.window-dots i:nth-child(3) { background: var(--cyan); }
+
+.window-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.mockup-screen {
+    min-height: 260px;
+    border-radius: 10px;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 85% 20%,rgba(155,120,255,.35),transparent 40%),
+      linear-gradient(145deg,#1a1b35,#0d1020);
+    overflow: hidden;
+    position: relative;
+}
+
+.mockup-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    color: #d9dcff;
+    margin-bottom: 40px;
+}
+
+.mockup-brand {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.mockup-menu {
+    display: flex;
+    gap: 12px;
+    color: #999dbb;
+}
+
+.mockup-content {
+    position: relative;
+    z-index: 2;
+    max-width: 220px;
+}
+
+.mockup-content small {
+    color: var(--lime);
+    letter-spacing: 2px;
+    font-size: 8px;
+}
+
+.mockup-content h3 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 30px;
+    line-height: 1.05;
+    margin: 12px 0;
+}
+
+.mockup-content p {
+    font-size: 9px;
+    line-height: 1.7;
+    color: #a9aecb;
+}
+
+.mockup-button {
+    display: inline-block;
+    margin-top: 17px;
+    background: var(--lime);
+    color: #080914;
+    padding: 8px 13px;
+    font-size: 8px;
+    font-weight: 800;
+    border-radius: 4px;
+}
+
+.mockup-shape {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border-radius: 35% 65% 60% 40%;
+    background: linear-gradient(140deg,var(--purple),var(--cyan));
+    right: -25px;
+    bottom: -25px;
+    opacity: .75;
+    filter: blur(1px);
+    transform: rotate(25deg);
+}
+
+.floating-tag {
+    position: absolute;
+    z-index: 4;
+    padding: 12px 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #15182b;
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tag-one {
+    top: 35px;
+    right: 0;
+    color: var(--cyan);
+}
+
+.tag-two {
+    bottom: 20px;
+    left: 0;
+    color: var(--lime);
+}
+
+/* PROJECT INTRO */
+
+.project-intro {
+    padding: 65px 0 25px;
+}
+
+.project-intro-inner {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 27px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.project-intro-inner p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.project-intro-inner strong {
+    color: var(--white);
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 11px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--bg);
+}
+
+/* PROJECT GRID */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 27px;
+}
+
+.project-card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--panel);
+    transition: .4s;
+    animation: fadeIn .6s both;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(155,120,255,.55);
+    box-shadow: 0 20px 55px rgba(0,0,0,.22);
+}
+
+.project-card.hide {
+    display: none;
+}
+
+.project-preview {
+    min-height: 280px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-one {
+    background: linear-gradient(135deg,#20234b,#111329);
+}
+
+.preview-two {
+    background: linear-gradient(135deg,#1b3943,#101c2a);
+}
+
+.preview-three {
+    background: linear-gradient(135deg,#3b1c43,#171226);
+}
+
+.preview-four {
+    background: linear-gradient(135deg,#293b26,#121d1a);
+}
+
+.preview-five {
+    background: linear-gradient(135deg,#282044,#111126);
+}
+
+.preview-six {
+    background: linear-gradient(135deg,#3c2731,#17131f);
+}
+
+.browser {
+    width: 92%;
+    max-width: 480px;
+    background: #f5f5fb;
+    color: #15152a;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    transition: .5s;
+}
+
+.project-card:hover .browser {
+    transform: scale(1.035);
+}
+
+.browser-top {
+    height: 24px;
+    background: #e7e7f0;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 4px;
+}
+
+.browser-top i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff7777;
+}
+
+.browser-top i:nth-child(2) { background: #ffc45e; }
+.browser-top i:nth-child(3) { background: #66dba0; }
+
+.browser-body {
+    min-height: 190px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.browser-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.browser-nav span:last-child {
+    color: #777a91;
+    font-size: 7px;
+}
+
+.browser-heading {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(19px,3vw,28px);
+    font-weight: 800;
+    line-height: 1.05;
+    max-width: 65%;
+    margin-bottom: 10px;
+}
+
+.browser-copy {
+    font-size: 7px;
+    line-height: 1.6;
+    color: #77798b;
+    max-width: 55%;
+}
+
+.browser-pill {
+    display: inline-block;
+    margin-top: 13px;
+    background: #15152a;
+    color: white;
+    border-radius: 3px;
+    padding: 7px 11px;
+    font-size: 7px;
+}
+
+.browser-art {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 36%;
+    height: 115px;
+    border-radius: 50% 20% 40% 20%;
+    background: linear-gradient(140deg,#9b78ff,#50e7ff);
+    transform: rotate(-15deg);
+}
+
+.preview-two .browser-art {
+    background: linear-gradient(140deg,#50e7ff,#3a8d8d);
+    border-radius: 50%;
+}
+
+.preview-three .browser-art {
+    background: linear-gradient(140deg,#ff70c8,#9b78ff);
+}
+
+.preview-four .browser-art {
+    background: linear-gradient(140deg,#c8ff59,#4b9d70);
+}
+
+.preview-five .browser-art {
+    background: linear-gradient(140deg,#9b78ff,#ff70c8);
+}
+
+.preview-six .browser-art {
+    background: linear-gradient(140deg,#ff70c8,#ffb66d);
+}
+
+.project-info {
+    padding: 24px;
+}
+
+.project-category {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.project-info h3 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.project-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 17px;
+}
+
+.project-type {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.project-link {
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* NOTICE */
+
+.portfolio-note {
+    margin-top: 35px;
+    padding: 20px 22px;
+    border: 1px solid rgba(200,255,89,.2);
+    background: rgba(200,255,89,.04);
+    border-radius: 10px;
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+}
+
+.portfolio-note span {
+    color: var(--lime);
+    font-size: 18px;
+}
+
+.portfolio-note p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PROCESS */
+
+.process-section {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.process-card {
+    padding: 26px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    transition: .35s;
+}
+
+.process-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(200,255,89,.4);
+}
+
+.process-number {
+    color: var(--lime);
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.process-card h3 {
+    font-size: 17px;
+    margin-bottom: 11px;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 110px 0;
+}
+
+.cta-box {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(155,120,255,.3);
+    background:
+      radial-gradient(circle at 90% 15%,rgba(80,231,255,.14),transparent 32%),
+      radial-gradient(circle at 10% 100%,rgba(155,120,255,.2),transparent 40%),
+      #111323;
+    text-align: center;
+}
+
+.cta-box h2 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(34px,5vw,55px);
+    max-width: 720px;
+    margin: 0 auto 18px;
+    line-height: 1.1;
+}
+
+.cta-box p {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cta-box .btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 65px 0 25px;
+    background: #070811;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-brand p {
+    max-width: 290px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+.footer-column h4 {
+    font-size: 13px;
+    margin-bottom: 19px;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--lime);
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    z-index: 200;
+    background: var(--gradient);
+}
+
+/* BACK TO TOP */
+
+.back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(200,255,89,.3);
+    border-radius: 50%;
+    background: var(--panel-2);
+    color: var(--lime);
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .3s;
+    z-index: 50;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-13px) rotate(-1deg); }
+}
+
+@keyframes pulse {
+    from { transform: scale(.9); opacity: .6; }
+    to { transform: scale(1.1); opacity: 1; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .nav-links { gap: 18px; }
+    .nav-cta { display: none; }
+
+    .hero-grid {
+        gap: 25px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { background: var(--bg); color: var(--white); font-family: var(--body); overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    ::selection { background: var(--lime); color: #111; }
-
-    .container { width: min(var(--max), calc(100% - 48px)); margin: auto; }
-    .noise {
-      position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: .035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-    }
-    .ambient { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-    .ambient::before, .ambient::after {
-      content: ""; position: absolute; border-radius: 50%; filter: blur(110px); opacity: .16;
-    }
-    .ambient::before { width: 500px; height: 500px; background: #7135db; top: 5%; left: -250px; }
-    .ambient::after { width: 500px; height: 500px; background: #183d8c; right: -250px; top: 45%; }
-
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--lime); font: 11px var(--mono); letter-spacing: 2px; text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--lime); }
-    .gradient-text {
-      background: linear-gradient(100deg, #fff 5%, #c4a3ff 50%, #8c5bff 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 
-    /* Navigation */
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width: 720px) {
     .navbar {
-      height: 82px; position: fixed; inset: 0 0 auto; z-index: 100;
-      display: flex; align-items: center;
-      background: rgba(9,7,17,.76); backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
-    .logo { display: flex; align-items: center; gap: 11px; font: 700 24px var(--display); letter-spacing: 2px; }
-    .logo-mark {
-      width: 33px; height: 33px; display: grid; place-items: center;
-      border: 1px solid rgba(213,255,114,.6); color: var(--lime);
-      border-radius: 10px; font-size: 19px; transform: rotate(-8deg);
-    }
-    .logo span:last-child { color: var(--lime); }
-    .nav-links { display: flex; align-items: center; gap: 34px; }
-    .nav-links a { color: #c0b9ca; font-size: 12px; font-weight: 700; transition: .25s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--lime); }
-    .nav-cta {
-      padding: 13px 20px; border-radius: 6px; background: var(--lime);
-      color: #10100c !important; font-size: 12px; font-weight: 800;
-      transition: .3s;
-    }
-    .nav-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(213,255,114,.18); }
-    .menu-toggle {
-      display: none; width: 43px; height: 43px; border: 1px solid var(--line);
-      border-radius: 8px; background: transparent; color: white; cursor: pointer; font-size: 21px;
+        min-height: 72px;
     }
 
-    /* Hero */
-    .hero { padding: 165px 0 65px; position: relative; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1fr .72fr; gap: 55px; align-items: center; }
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: rgba(8,9,20,.98);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .3s;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 145px 0 65px;
+        min-height: auto;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
     .hero h1 {
-      font: 600 clamp(58px, 8vw, 96px)/.98 var(--display);
-      letter-spacing: -5px; margin: 26px 0;
+        letter-spacing: -2px;
     }
-    .hero-copy { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 560px; }
-    .hero-actions { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
-    .button {
-      display: inline-flex; justify-content: center; align-items: center; gap: 12px;
-      padding: 14px 20px; border-radius: 6px; font-size: 12px; font-weight: 800; transition: .3s;
-    }
-    .button-primary { background: var(--lime); color: #10100c; }
-    .button-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(213,255,114,.18); }
-    .button-outline { border: 1px solid rgba(255,255,255,.2); }
-    .button-outline:hover { border-color: var(--purple-light); color: var(--purple-light); transform: translateY(-3px); }
 
-    .hero-art { height: 370px; position: relative; display: grid; place-items: center; }
-    .art-ring {
-      position: absolute; width: 310px; height: 310px; border: 1px solid rgba(183,138,255,.22);
-      border-radius: 50%; transform: rotateX(67deg) rotateZ(-25deg); animation: ring 16s linear infinite;
+    .hero-visual {
+        min-height: 350px;
+        margin-top: 10px;
     }
-    .art-ring.two { width: 240px; height: 240px; border-color: rgba(213,255,114,.3); animation-duration: 11s; animation-direction: reverse; }
-    @keyframes ring { to { transform: rotateX(67deg) rotateZ(335deg); } }
-    .art-core {
-      width: 225px; height: 255px; border: 1px solid rgba(255,255,255,.15);
-      border-radius: 17px; padding: 20px; background: linear-gradient(145deg,#302149,#110d1d);
-      box-shadow: 0 25px 80px rgba(0,0,0,.4); position: relative; z-index: 2;
-      transform: rotateY(-12deg); animation: float 6s ease-in-out infinite;
-    }
-    @keyframes float { 50% { transform: translateY(-12px) rotateY(-8deg); } }
-    .art-core small { font: 9px var(--mono); color: var(--muted); letter-spacing: 1px; }
-    .art-letter {
-      height: 145px; display: grid; place-items: center;
-      font: 700 105px var(--display); color: transparent;
-      -webkit-text-stroke: 1px var(--purple-light);
-      text-shadow: 0 0 35px rgba(155,92,255,.5);
-    }
-    .art-bottom { display: flex; justify-content: space-between; color: var(--lime); font: 9px var(--mono); }
-    .art-tag {
-      position: absolute; z-index: 3; padding: 11px 14px; border: 1px solid var(--line);
-      border-radius: 7px; background: rgba(22,17,35,.9); font: 10px var(--mono);
-      backdrop-filter: blur(12px); color: #ddd4e8;
-    }
-    .art-tag b { color: var(--lime); font-weight: 400; }
-    .tag-a { top: 35px; right: 0; }
-    .tag-b { bottom: 50px; left: -5px; }
 
-    .hero-meta {
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      padding: 19px 0; margin-top: 55px;
-      display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+    .showcase-window {
+        width: 90%;
     }
-    .hero-meta span { color: #8c8397; font: 10px var(--mono); letter-spacing: 1.4px; }
 
-    /* Portfolio controls */
-    .portfolio-section { padding: 100px 0 120px; }
+    .section {
+        padding: 75px 0;
+    }
+
     .section-heading {
-      display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 45px;
+        align-items: flex-start;
+        flex-direction: column;
     }
-    .section-heading h2 {
-      font: 600 clamp(37px,5vw,60px)/1.08 var(--display);
-      letter-spacing: -2.5px; margin-top: 18px;
-    }
-    .section-heading p { color: var(--muted); max-width: 330px; font-size: 13px; line-height: 1.8; }
 
-    .filter-row {
-      display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 35px;
+    .project-grid {
+        grid-tem
+plate-columns: 1fr;
     }
-    .filter-label { font: 10px var(--mono); color: var(--muted); margin-right: 8px; letter-spacing: 1px; }
-    .filter-btn {
-      border: 1px solid var(--line); background: transparent; color: #bdb4c9;
-      border-radius: 5px; padding: 10px 15px; cursor: pointer; font-size: 10px;
-      font-weight: 700; transition: .25s;
-    }
-    .filter-btn:hover { border-color: var(--purple); color: white; }
-    .filter-btn.active { background: var(--lime); color: #111; border-color: var(--lime); }
 
-    /* Project cards */
-    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 25px; }
-    .project-card {
-      border: 1px solid var(--line); border-radius: 13px; overflow: hidden;
-      background: #120e1e; transition: transform .35s, border-color .35s;
-      transform: translateY(0);
+    .project-preview {
+        min-height: 250px;
     }
-    .project-card:hover { transform: translateY(-7px); border-color: rgba(183,138,255,.5); }
-    .project-card.hidden { display: none; }
-    .project-image {
-      height: 330px; overflow: hidden; position: relative; padding: 22px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .project-image::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg,transparent 65%,rgba(0,0,0,.25));
-    }
-    .project-label {
-      position: absolute; z-index: 3; top: 18px; left: 18px;
-      padding: 7px 10px; border: 1px solid rgba(255,255,255,.18);
-      border-radius: 4px; background: rgba(10,8,16,.6); backdrop-filter: blur(8px);
-      color: white; font: 9px var(--mono); letter-spacing: 1px;
-    }
-    .project-content { padding: 23px 25px 25px; }
-    .project-content-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-    .project-content h3 { font: 600 23px var(--display); }
-    .project-type { color: var(--lime); font: 9px var(--mono); letter-spacing: 1px; }
-    .project-content p { color: var(--muted); font-size: 11px; line-height: 1.8; margin-top: 10px; }
-    .project-bottom {
-      display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px solid var(--line); margin-top: 19px; padding-top: 17px;
-    }
-    .project-tags { display: flex; gap: 7px; flex-wrap: wrap; }
-    .project-tags span { color: #9f96ac; font: 9px var(--mono); }
-    .project-open {
-      width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center;
-      border: 1px solid rgba(255,255,255,.2); color: var(--lime); font-size: 16px;
-      transition: .25s;
-    }
-    .project-open:hover { background: var(--lime); color: #111; transform: rotate(45deg); }
 
-    /* Mockup: Architecture */
-    .architecture {
-      width: 100%; height: 100%; position: relative; display: grid; place-items: center;
-      background: radial-gradient(circle at 70% 30%,#b3a28a,transparent 35%), #26251f;
+    .project-intro-inner {
+        align-items: flex-start;
+        flex-direction: column;
     }
-    .arch-window {
-      width: 83%; min-height: 220px; background: #e8e0d2; color: #25241f;
-      padding: 15px; box-shadow: 0 25px 60px rgba(0,0,0,.35); position: relative; z-index: 1;
-    }
-    .arch-nav { display: flex; justify-content: space-between; font: 8px var(--mono); border-bottom: 1px solid #bdb5a8; padding-bottom: 10px; }
-    .arch-main { padding: 27px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .arch-main h4 { font: 600 clamp(19px,3vw,32px)/1 var(--display); max-width: 190px; }
-    .arch-main p { font-size: 7px; color: #777; margin-top: 9px; }
-    .arch-building { width: 42%; height: 130px; background: linear-gradient(140deg,#b6a48d,#554c3f); clip-path: polygon(15% 0,100% 15%,100% 100%,0 100%); position: relative; }
-    .arch-building::after { content:""; position:absolute; width:45%; height:50%; background:#3d4039; bottom:0; left:30%; }
-    .arch-foot { border-top: 1px solid #bdb5a8; padding-top: 8px; font: 7px var(--mono); display:flex; justify-content:space-between; }
 
-    /* Mockup: Fashion */
-    .fashion {
-      width: 100%; height: 100%; display: grid; place-items: center;
-      background: radial-gradient(circle at 50% 50%,#3b2447,#15101c 75%);
-    }
-    .fashion-layout {
-      width: 85%; height: 85%; background: #e9dfe4; color: #251b24;
-      display: flex; flex-direction: column; padding: 16px; position: relative;
-    }
-    .fashion-nav { display:flex; justify-content:space-between; font: 8px var(--mono); border-bottom:1px solid #c8b9c3; padding-bottom:9px; }
-    .fashion-main { flex:1; display:flex; align-items:center; justify-content:space-between; overflow:hidden; }
-    .fashion-main h4 { font:700 clamp(23px,4vw,45px)/.9 var(--display); letter-spacing:-2px; }
-    .fashion-main small { font:8px var(--mono); display:block; margin-top:12px; }
-    .fashion-shape {
-      width: 42%; height: 90%; background: linear-gradient(150deg,#d2a0b7,#62445d);
-      border-radius: 50% 50% 8px 8px; position: relative; transform: rotate(5deg);
-    }
-    .fashion-shape::before { content:""; position:absolute; width:65%; height:45%; top:10%; left:17%; border-radius:50%; background:linear-gradient(120deg,#e8c3d3,#71516b); }
-    .fashion-shape::after { content:""; position:absolute; width:45%; height:50%; bottom:0; left:28%; background:#342337; }
-    .fashion-foot { font: 7px var(--mono); border-top:1px solid #c8b9c3; padding-top:9px; }
-
-    /* Mockup: Technology */
-    .tech {
-      width:100%; height:100%; display:grid; place-items:center;
-      background: radial-gradient(circle at 50% 40%,#204a61,#101723 72%);
-    }
-    .tech-layout {
-      width:85%; background:#111e2b; color:white; padding:16px;
-      border:1px solid rgba(117,233,255,.25); box-shadow:0 25px 60px rgba(0,0,0,.4);
-    }
-    .tech-nav { display:flex; justify-content:space-between; font:8px var(--mono); color:#83d9f0; padding-bottom:10px; border-bottom:1px solid #314658; }
-    .tech-main { padding:25px 0 20px; }
-    .tech-main small { color:#75e9ff; font:8px var(--mono); letter-spacing:1px; }
-    .tech-main h4 { font:600 clamp(23px,4vw,40px)/1 var(--display); margin:12px 0; max-width:280px; }
-    .tech-main p { color:#9cb0c1; font-size:8px; max-width:220px; line-height:1.7; }
-    .tech-bars { display:flex; align-items:end; gap:7px; height:75px; margin-top:15px; }
-    .tech-bars i { flex:1; background:linear-gradient(180deg,#75e9ff,#3e6b9b); border-radius:3px 3px 0 0; }
-    .tech-bars i:nth-child(1){height:35%}.tech-bars i:nth-child(2){height:70%}.tech-bars i:nth-child(3){height:50%}.tech-bars i:nth-child(4){height:90%}.tech-bars i:nth-child(5){height:60%}.tech-bars i:nth-child(6){height:100%}
-
-    /* Mockup: Creative */
-    .creative {
-      width:100%; height:100%; display:grid; place-items:center;
-      background: radial-gradient(circle at 50% 50%,#633e9b,#201332 75%);
-    }
-    .creative-layout {
-      width:85%; height:85%; background:#f0eddf; color:#211b28;
-      padding:17px; position:relative; overflow:hidden;
-    }
-    .creative-top { display:flex; justify-content:space-between; font:8px var(--mono); }
-    .creative-layout h4 {
-      font:700 clamp(29px,5vw,54px)/.85 var(--display); letter-spacing:-3px;
-      margin-top:32px; position:relative; z-index:2;
-    }
-    .creative-orb {
-      position:absolute; width:160px; height:160px; border-radius:50%;
-      right:-20px; bottom:-25px;
-      background:conic-gradient(#a95cff,#ff82c9,#d5ff72,#a95cff);
-      filter:drop-shadow(0 0 20px rgba(130,75,200,.4));
-    }
-    .creative-orb::after { content:""; position:absolute; inset:23px; border-radius:50%; background:#f0eddf; }
-    .creative-note { position:absolute; bottom:15px; left:17px; font:8px var(--mono); z-index:2; }
-
-    /* Mockup: Food */
-    .food {
-      width:100%; height:100%; display:grid; place-items:center;
-      background:radial-gradient(circle at 50% 40%,#9b5332,#321a17 75%);
-    }
-    .food-layout {
-      width:85%; height:85%; background:#f3e6d0; color:#342016;
-      padding:16px; display:flex; flex-direction:column;
-    }
-    .food-nav { display:flex; justify-content:space-between; font:8px var(--mono); border-bottom:1px solid #d6c5ae; padding-bottom:9px; }
-    .food-main { flex:1; display:flex; align-items:center; justify-content:space-between; gap:5px; }
-    .food-main h4 { font:700 clamp(22px,4vw,40px)/.95 var(--display); max-width:150px; }
-    .food-main small { display:block; font:7px var(--mono); margin-top:12px; }
-    .food-plate {
-      width:43%; aspect-ratio:1; border-radius:50%;
-      background:radial-gradient(circle,#e2b36b 0 25%,#9e4b2c 26% 38%,#e9c58b 39% 58%,#f9eddb 59% 65%,#ac6b42 66%);
-      box-shadow:0 15px 30px rgba(60,20,10,.3);
-    }
-    .food-foot { font:7px var(--mono); border-top:1px solid #d6c5ae; padding-top:9px; }
-
-    /* CTA and footer */
-    .cta-section { padding: 30px 0 110px; }
     .cta-box {
-      position:relative; overflow:hidden; text-align:center; padding:85px 30px;
-      border:1px solid rgba(183,138,255,.23); border-radius:17px;
-      background:radial-gradient(ellipse at 50% 120%,rgba(137,74,229,.3),transparent 60%),#151020;
+        padding: 60px 22px;
     }
-    .cta-box h2 { font:600 clamp(38px,6vw,68px)/1.05 var(--display); letter-spacing:-3px; max-width:750px; margin:20px auto; }
-    .cta-box p { color:var(--muted); font-size:13px; max-width:500px; margin:0 auto 28px; }
+}
 
-    footer { border-top:1px solid var(--line); padding:65px 0 25px; background:#08060f; }
-    .footer-main { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:35px; padding-bottom:55px; }
-    .footer-brand p { color:var(--muted); font-size:12px; max-width:270px; line-height:1.9; margin-top:20px; }
-    .footer-col h4 { font:11px var(--mono); color:var(--lime); letter-spacing:1.5px; margin-bottom:19px; }
-    .footer-col a, .footer-col p { display:block; color:var(--muted); font-size:11px; margin:12px 0; transition:.2s; }
-    .footer-col a:hover { color:white; transform:translateX(3px); }
+@media (max-width: 480px) {
+    .logo {
+        font-size: 24px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .mockup-screen {
+        min-height: 225px;
+        padding: 18px;
+    }
+
+    .mockup-content h3 {
+        font-size: 25px;
+    }
+
+    .tag-one {
+        right: -5px;
+    }
+
+    .tag-two {
+        left: -5px;
+    }
+
+    .filters {
+        gap: 7px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 18px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
     .footer-bottom {
-      border-top:1px solid var(--line); padding-top:22px; display:flex;
-      justify-content:space-between; gap:15px; flex-wrap:wrap;
-      color:#766e81; font:9px var(--mono);
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 
-    /* Reveal and controls */
-    .reveal { opacity:0; transform:translateY(25px); transition:opacity .8s ease, transform .8s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    .progress { position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg,var(--purple),var(--lime)); z-index:200; }
-    .back-top {
-      position:fixed; right:24px; bottom:24px; z-index:80; width:42px; height:42px;
-      border:1px solid var(--line); border-radius:50%; background:rgba(22,17,34,.9);
-      color:var(--lime); cursor:pointer; opacity:0; pointer-events:none; transform:translateY(10px);
-      transition:.3s;
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
-    .back-top.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-
-    @media(max-width:900px) {
-      .hero-grid { grid-template-columns:1fr; }
-      .hero-art { height:330px; }
-      .section-heading { align-items:flex-start; flex-direction:column; }
-      .footer-main { grid-template-columns:repeat(2,1fr); }
-    }
-    @media(max-width:680px) {
-      .container { width:min(100% - 34px,var(--max)); }
-      .navbar { height:72px; }
-      .menu-toggle { display:block; }
-      .nav-cta { display:none; }
-      .nav-links {
-        position:fixed; top:72px; left:0; right:0; bottom:0;
-        background:rgba(9,7,17,.98); backdrop-filter:blur(20px);
-        flex-direction:column; align-items:stretch; justify-content:flex-start;
-        padding:45px 30px; gap:0; transform:translateX(100%); transition:transform .35s;
-      }
-      .nav-links.open { transform:translateX(0); }
-      .nav-links a { font:600 23px var(--display); padding:19px 0; border-bottom:1px solid var(--line); }
-      .hero { padding:130px 0 50px; }
-      .hero h1 { font-size:clamp(52px,13vw,75px); letter-spacing:-3px; }
-      .hero-copy { font-size:13px; }
-      .hero-art { height:310px; margin-top:10px; }
-      .art-ring { width:260px; height:260px; }
-      .art      .art-ring.two { width:210px; height:210px; }
-      .art-core { transform:scale(.86); }
-      .tag-a { right:0; }
-      .hero-meta { margin-top:35px; }
-      .hero-meta span { font-size:8px; }
-
-      .portfolio-section { padding:80px 0; }
-      .section-heading h2 { letter-spacing:-1.5px; }
-      .project-grid { grid-template-columns:1fr; }
-      .project-image { height:290px; }
-
-      .filter-row { gap:7px; }
-      .filter-btn { padding:9px 11px; font-size:9px; }
-      .filter-label { width:100%; }
-
-      .cta-box { padding:65px 20px; }
-      .cta-box h2 { letter-spacing:-1.5px; }
-
-      .footer-main {
-        grid-template-columns:1fr 1fr;
-        gap:30px 20px;
-      }
-
-      .footer-brand { grid-column:1/-1; }
-    }
-
-    @media(max-width:390px) {
-      .footer-main { grid-template-columns:1fr; }
-      .footer-brand { grid-column:auto; }
-      .project-image { height:250px; }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        scroll-behavior:auto!important;
-        animation-duration:.01ms!important;
-        transition-duration:.01ms!important;
-      }
-
-      .reveal {
-        opacity:1;
-        transform:none;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <div class="progress" id="progress"></div>
-  <div class="noise"></div>
-  <div class="ambient"></div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-mark">N</span>
-        <span>NEXO<span>RA</span></span>
-      </a>
+<div class="noise"></div>
+<div class="progress-bar" id="progressBar"></div>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html#home">Home</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html" class="active">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+<!-- NAVIGATION -->
+<header>
+    <nav class="navbar">
 
-      <a href="contact.html" class="nav-cta">Start a project ↗</a>
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">☰</button>
-    </div>
-  </header>
+        <a href="index.html" class="logo">NEX<span>ORA</span></a>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="reveal">
-            <span class="eyebrow">Selected creative work</span>
-            <h1>Ideas made <span class="gradient-text">visible.</span></h1>
-            <p class="hero-copy">
-              Explore the creative direction behind NEXORA. From digital interfaces
-              to brand concepts, this is where design thinking meets imagination.
-              Every concept starts with a question: what could this become?
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a href="contact.html" class="nav-cta">Let's Talk ↗</a>
+
+        <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
+
+    </nav>
+</header>
+
+<!-- HERO -->
+<main>
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">Our Creative Work</span>
+
+            <h1>
+                Ideas into
+                <span class="gradient-text">Digital</span>
+                Experiences.
+            </h1>
+
+            <p class="hero-description">
+                Every great digital experience starts with an idea.
+                Explore the creative direction, design thinking and
+                development concepts that shape the NEXORA approach
+                to building modern websites.
             </p>
-            <div class="hero-actions">
-              <a href="#work" class="button button-primary">Explore the work ↘</a>
-              <a href="contact.html" class="button button-outline">Have a project? ↗</a>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore Projects ↗</a>
+                <a href="contact.html" class="btn btn-outline">Start a Project</a>
             </div>
-          </div>
 
-          <div class="hero-art reveal">
-            <div class="art-ring"></div>
-            <div class="art-ring two"></div>
-            <div class="art-core">
-              <small>NEXORA / CREATIVE LAB</small>
-              <div class="art-letter">N.</div>
-              <div class="art-bottom">
-                <span>CREATE</span>
-                <span>001 / 026</span>
-              </div>
-            </div>
-            <div class="art-tag tag-a"><b>✳</b> CONCEPTS & IDEAS</div>
-            <div class="art-tag tag-b">DESIGN <b>BEYOND</b> ORDINARY</div>
-          </div>
         </div>
 
-        <div class="hero-meta">
-          <span>DIGITAL DESIGN</span>
-          <span>WEB EXPERIENCES</span>
-          <span>BRAND DIRECTION</span>
-          <span>CREATIVE THINKING</span>
-        </div>
-      </div>
-    </section>
-    
-    <!-- PORTFOLIO PROJECT GALLERY -->
-    <section class="portfolio-section" id="work">
-      <div class="container">
+        <div class="hero-visual">
 
-        <div class="section-heading reveal">
-          <div>
-            <span class="eyebrow">The creative collection</span>
-            <h2>Explore our <span class="gradient-text">concepts.</span></h2>
-          </div>
-          <p>
-            A collection of visual directions and sample digital experiences
-            showing the possibilities of thoughtful design.
-          </p>
-        </div>
+            <div class="visual-orb"></div>
 
-        <!-- CATEGORY FILTERS -->
-        <div class="filter-row reveal">
-          <span class="filter-label">FILTER PROJECTS /</span>
-          <button class="filter-btn active" data-filter="all">All work</button>
-          <button class="filter-btn" data-filter="web">Web design</button>
-          <button class="filter-btn" data-filter="brand">Branding</button>
-          <button class="filter-btn" data-filter="uiux">UI / UX</button>
-        </div>
+            <div class="showcase-window">
 
-        <div class="project-grid" id="projectGrid">
-
-          <!-- PROJECT 01 -->
-          <article class="project-card reveal" data-category="web">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 001 / ARCHITECTURE</span>
-
-              <div class="architecture">
-                <div class="arch-window">
-                  <div class="arch-nav">
-                    <b>FORM / SPACE</b>
-                    <span>STUDIO &nbsp; PROJECTS &nbsp; CONTACT</span>
-                  </div>
-
-                  <div class="arch-main">
-                    <div>
-                      <h4>Spaces that speak.</h4>
-                      <p>Architecture. Design. Possibility.</p>
+                <div class="window-top">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
                     </div>
-                    <div class="arch-building"></div>
-                  </div>
-
-                  <div class="arch-foot">
-                    <span>DESIGNING THE FUTURE</span>
-                    <span>01 — 04</span>
-                  </div>
+                    <span class="window-label">NEXORA / CREATIVE STUDIO</span>
                 </div>
-              </div>
-            </div>
 
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>Form & Space</h3>
-                <span class="project-type">WEB DESIGN</span>
-              </div>
+                <div class="mockup-screen">
 
-              <p>
-                A refined website concept for an architecture studio,
-                built around visual storytelling, clean layouts and
-                confident typography.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Visual design</span>
-                  <span>·</span>
-                  <span>Responsive concept</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 02 -->
-          <article class="project-card reveal" data-category="brand">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 002 / FASHION</span>
-
-              <div class="fashion">
-                <div class="fashion-layout">
-                  <div class="fashion-nav">
-                    <b>ÉLAN STUDIO</b>
-                    <span>COLLECTION &nbsp; STORY &nbsp; SHOP</span>
-                  </div>
-
-                  <div class="fashion-main">
-                    <div>
-                      <h4>Wear<br>your<br>story.</h4>
-                      <small>THE NEW COLLECTION — 2026</small>
+                    <div class="mockup-nav">
+                        <span class="mockup-brand">NEXORA®</span>
+                        <span class="mockup-menu">DESIGN &nbsp; WORK &nbsp; ABOUT</span>
                     </div>
-                    <div class="fashion-shape"></div>
-                  </div>
 
-                  <div class="fashion-foot">
-                    A DIFFERENT KIND OF EVERYDAY.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>Élan Studio</h3>
-                <span class="project-type">BRAND IDENTITY</span>
-              </div>
-
-              <p>
-                A fashion brand direction exploring editorial typography,
-                understated colour and a distinctive visual personality.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Brand direction</span>
-                  <span>·</span>
-                  <span>Visual identity</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 03 -->
-          <article class="project-card reveal" data-category="uiux">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 003 / TECHNOLOGY</span>
-
-              <div class="tech">
-                <div class="tech-layout">
-                  <div class="tech-nav">
-                    <b>VOLT / DIGITAL</b>
-                    <span>PLATFORM &nbsp; INSIGHTS</span>
-                  </div>
-
-                  <div class="tech-main">
-                    <small>YOUR NEXT MOVE STARTS HERE</small>
-                    <h4>Think smarter. Move faster.</h4>
-                    <p>
-                      A digital platform concept designed around
-                      clarity, performance and useful information.
-                    </p>
-
-                    <div class="tech-bars">
-                      <i></i><i></i><i></i>
-                      <i></i><i></i><i></i>
+                    <div class="mockup-content">
+                        <small>THINK. CREATE. BUILD.</small>
+                        <h3>Make your digital presence matter.</h3>
+                        <p>Creative ideas transformed into purposeful digital experiences.</p>
+                        <span class="mockup-button">DISCOVER MORE ↗</span>
                     </div>
-                  </div>
+
+                    <div class="mockup-shape"></div>
+
                 </div>
-              </div>
             </div>
 
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>Volt Digital</h3>
-                <span class="project-type">UI / UX</span>
-              </div>
-
-              <p>
-                A technology platform interface concept focused on
-                information hierarchy, visual clarity and a modern
-                user experience.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Interface concept</span>
-                  <span>·</span>
-                  <span>UX direction</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 04 -->
-          <article class="project-card reveal" data-category="brand">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 004 / CREATIVE</span>
-
-              <div class="creative">
-                <div class="creative-layout">
-                  <div class="creative-top">
-                    <b>MONO / CREATIVE</b>
-                    <span>MAKE IT MATTER</span>
-                  </div>
-
-                  <h4>Less noise.<br>More meaning.</h4>
-
-                  <div class="creative-orb"></div>
-
-                  <div class="creative-note">
-                    IDENTITY / EXPRESSION / IMPACT
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>Mono Creative</h3>
-                <span class="project-type">BRANDING</span>
-              </div>
-
-              <p>
-                A bold creative identity concept using expressive
-                typography, geometric forms and a flexible visual language.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Creative direction</span>
-                  <span>·</span>
-                  <span>Identity system</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 05 -->
-          <article class="project-card reveal" data-category="web">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 005 / HOSPITALITY</span>
-
-              <div class="food">
-                <div class="food-layout">
-                  <div class="food-nav">
-                    <b>THE TABLE</b>
-                    <span>MENU &nbsp; OUR STORY &nbsp; BOOK</span>
-                  </div>
-
-                  <div class="food-main">
-                    <div>
-                      <h4>Good food.<br>Good moments.</h4>
-                      <small>MADE TO BE SHARED.</small>
-                    </div>
-                    <div class="food-plate"></div>
-                  </div>
-
-                  <div class="food-foot">
-                    FRESH IDEAS. TIMELESS FLAVOUR.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>The Table</h3>
-                <span class="project-type">WEB DESIGN</span>
-              </div>
-
-              <p>
-                A restaurant website concept with warm visual storytelling,
-                menu-focused layouts and a welcoming digital presence.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Website concept</span>
-                  <span>·</span>
-                  <span>Hospitality</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 06 -->
-          <article class="project-card reveal" data-category="uiux">
-            <div class="project-image">
-              <span class="project-label">CONCEPT 006 / DIGITAL PRODUCT</span>
-
-              <div class="tech">
-                <div class="tech-layout">
-                  <div class="tech-nav">
-                    <b>FLOW / WORKSPACE</b>
-                    <span>OVERVIEW &nbsp; TASKS</span>
-                  </div>
-
-                  <div class="tech-main">
-                    <small>MAKE SPACE FOR GREAT WORK</small>
-                    <h4>Your work, in a better flow.</h4>
-                    <p>
-                      A workspace interface concept that makes
-                      digital organisation feel simple and intuitive.
-                    </p>
-
-                    <div class="tech-bars">
-                      <i></i><i></i><i></i>
-                      <i></i><i></i><i></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-content-top">
-                <h3>Flow Workspace</h3>
-                <span class="project-type">UI / UX</span>
-              </div>
-
-              <p>
-                A productivity dashboard concept with an emphasis
-                on clear navigation, structured content and usability.
-              </p>
-
-              <div class="project-bottom">
-                <div class="project-tags">
-                  <span>Dashboard concept</span>
-                  <span>·</span>
-                  <span>Product design</span>
-                </div>
-                <a href="contact.html" class="project-open">↗</a>
-              </div>
-            </div>
-          </article>
+            <div class="floating-tag tag-one">✦ Creative Design</div>
+            <div class="floating-tag tag-two">⌘ Web Development</div>
 
         </div>
 
-        <p style="margin-top:25px;color:#82798e;font:10px var(--mono);line-height:1.8;">
-          NOTE: The projects displayed here are illustrative NEXORA
-          design concepts, not representations of completed client commissions.
-        </p>
+    </div>
+</section>
 
-      </div>
-    </section>
-
-    <!-- CONTACT CTA -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-box reveal">
-
-          <span class="eyebrow">
-            Let's create something meaningful
-          </span>
-
-          <h2>
-            Your idea could be our
-            <span class="gradient-text">next project.</span>
-          </h2>
-
-          <p>
-            Have a business, product or creative idea in mind?
-            Let's talk about how we can bring it to life.
-          </p>
-
-          <a href="contact.html" class="button button-primary">
-            Start your project ↗
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
+<!-- INTRO -->
+<section class="project-intro">
     <div class="container">
 
-      <div class="footer-main">
+        <div class="project-intro-inner">
+            <p><strong>Design meets functionality.</strong><br>
+            We focus on creating digital experiences with purpose.</p>
 
-        <div class="footer-brand">
-          <a href="index.html" class="logo">
-            <span class="logo-mark">N</span>
-            <span>NEXO<span>RA</span></span>
-          </a>
-
-          <p>
-            We turn ideas into purposeful digital experiences.
-            Strategy, creativity and technology working together
-            to move your business forward.
-          </p>
+            <p>CREATIVITY &nbsp; ✦ &nbsp; TECHNOLOGY &nbsp; ✦ &nbsp; EXPERIENCE</p>
         </div>
-
-        <div class="footer-col">
-          <h4>EXPLORE</h4>
-          <a href="index.html#home">Home</a>
-          <a href="services.html">Services</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="about.html">About us</a>
-          <a href="contact.html">Contact</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>CAPABILITIES</h4>
-          <a href="services.html">Website development</a>
-          <a href="services.html">UI/UX design</a>
-          <a href="services.html">Brand identity</a>
-          <a href="services.html">Custom solutions</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>GET IN TOUCH</h4>
-          <a href="mailto:oketomiwo52@gmail.com">
-            oketomiwo52@gmail.com
-          </a>
-          <a href="tel:+2348162676666">
-            +234 816 267 6666
-          </a>
-          <a href="tel:+447435967118">
-            +44 7435 967118
-          </a>
-          <p>Working internationally</p>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <span>
-          © <span id="year"></span>
-          NEXORA DIGITAL STUDIO. ALL RIGHTS RESERVED.
-        </span>
-
-        <span>
-          DESIGNED WITH INTENTION. BUILT FOR WHAT'S NEXT.
-        </span>
-      </div>
 
     </div>
-  </footer>
+</section>
 
-  <button class="back-top" id="backTop" aria-label="Back to top">
-    ↑
-  </button>
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
 
-  <!-- JAVASCRIPT -->
-  <script>
+        <div class="section-heading reveal">
+            <div>
+                <span class="eyebrow">Selected Work</span>
+                <h2>Exploring ideas.<br><span class="gradient-text">Building possibilities.</span></h2>
+            </div>
 
-    // MOBILE NAVIGATION
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+            <p>
+                A collection of illustrative website concepts and
+                creative directions showing the kind of digital
+                experiences NEXORA can bring to life.
+            </p>
+        </div>
 
-    function closeMenu() {
-      navLinks.classList.remove("open");
+        <!-- FILTER BUTTONS -->
+        <div class="filters reveal" aria-label="Filter projects">
 
-      menuToggle.textContent = "☰";
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-    }
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="business">Business</button>
+            <button class="filter-btn" data-filter="creative">Creative</button>
+            <button class="filter-btn" data-filter="technology">Technology</button>
+            <button class="filter-btn" data-filter="commerce">Commerce</button>
 
-    menuToggle.addEventListener("click", () => {
+        </div>
 
-      const open = navLinks.classList.toggle("open");
+        <!-- PROJECT CARDS -->
+        <div class="project-grid">
 
-      menuToggle.textContent = open ? "×" : "☰";
+            <!-- PROJECT 1 -->
+            <article class="project-card reveal" data-category="business">
 
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(open)
-      );
+                <div class="project-preview preview-one">
 
-      menuToggle.setAttribute(
-        "aria-label",
-        open ? "Close navigation" : "Open navigation"
-      );
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
 
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>VANTAGE.</span>
+                                <span>HOME &nbsp; ABOUT &nbsp; CONTACT</span>
+                            </div>
+
+                            <div class="browser-heading">Your vision. Our expertise.</div>
+                            <p class="browser-copy">A modern digital home for ambitious businesses ready to grow.</p>
+                            <span class="browser-pill">GET STARTED ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">Business Website</span>
+                    <h3>Corporate Digital Presence</h3>
+                    <p>A polished business website concept focused on brand credibility, clear communication and professional presentation.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card reveal" data-category="technology">
+
+                <div class="project-preview preview-two">
+
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
+
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>FLOWTECH</span>
+                                <span>PLATFORM &nbsp; SOLUTIONS</span>
+                            </div>
+
+                            <div class="browser-heading">Technology made simple.</div>
+                            <p class="browser-copy">A clean digital experience for innovative technology solutions.</p>
+                            <span class="browser-pill">EXPLORE PLATFORM ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">Technology</span>
+                    <h3>Technology Platform</h3>
+                    <p>A technology-focused concept combining modern layouts, structured content and a clear user journey.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="project-card reveal" data-category="creative">
+
+                <div class="project-preview preview-three">
+
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
+
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>STUDIO 09</span>
+                                <span>WORK &nbsp; STUDIO &nbsp; CONTACT</span>
+                            </div>
+
+                            <div class="browser-heading">Creativity without limits.</div>
+                            <p class="browser-copy">A bold visual direction for a creative brand with a unique identity.</p>
+                            <span class="browser-pill">VIEW OUR WORK ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">Creative</span>
+                    <h3>Creative Studio Website</h3>
+                    <p>A visually expressive concept using bold typography, colour contrast and engaging presentation.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 4 -->
+            <article class="project-card reveal" data-category="commerce">
+
+                <div class="project-preview preview-four">
+
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
+
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>VERDE MARKET</span>
+                                <span>SHOP &nbsp; COLLECTIONS</span>
+                            </div>
+
+                            <div class="browser-heading">Thoughtful shopping starts here.</div>
+                            <p class="browser-copy">A fresh storefront concept for a modern online shopping experience.</p>
+                            <span class="browser-pill">SHOP COLLECTION ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">E-Commerce</span>
+                    <h3>Online Storefront</h3>
+                    <p>An e-commerce concept designed around product presentation, simple navigation and a smooth shopping journey.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 5 -->
+            <article class="project-card reveal" data-category="creative">
+
+                <div class="project-preview preview-five">
+
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
+
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>ARTISTRY.</span>
+                                <span>PORTFOLIO &nbsp; ABOUT</span>
+                            </div>
+
+                            <div class="browser-heading">Your work deserves a stage.</div>
+                            <p class="browser-copy">A personal portfolio concept for presenting creative talent online.</p>
+                            <span class="browser-pill">EXPLORE PORTFOLIO ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">Portfolio</span>
+                    <h3>Personal Portfolio Experience</h3>
+                    <p>A modern portfolio concept built to highlight personal projects, skills and professional identity.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 6 -->
+            <article class="project-card reveal" data-category="business">
+
+                <div class="project-preview preview-six">
+
+                    <div class="browser">
+                        <div class="browser-top"><i></i><i></i><i></i></div>
+
+                        <div class="browser-body">
+                            <div class="browser-nav">
+                                <span>ELARA GROUP</span>
+                                <span>ABOUT &nbsp; SERVICES</span>
+                            </div>
+
+                            <div class="browser-heading">Built around your next chapter.</div>
+                            <p class="browser-copy">A professional brand experience with a confident visual identity.</p>
+                            <span class="browser-pill">DISCOVER ELARA ↗</span>
+                            <div class="browser-art"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">Business Website</span>
+                    <h3>Professional Brand Experience</h3>
+                    <p>A corporate website concept focused on brand storytelling, service presentation and user confidence.</p>
+
+                    <div class="project-bottom">
+                        <span class="project-type">Design Concept</span>
+                        <a href="contact.html" class="project-link">Build Something Similar ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="portfolio-note reveal">
+            <span>✦</span>
+            <p>
+                <strong>About this portfolio:</strong>
+                The examples above are illustrative design concepts created
+                to demonstrate creative direction and website possibilities.
+                They are not presented as completed client projects.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div>
+                <span class="eyebrow">How We Work</span>
+                <h2>From first idea<br>to <span class="gradient-text">final experience.</span></h2>
+            </div>
+
+            <p>
+                A good website is more than attractive visuals.
+                It needs thoughtful design, reliable development
+                and a clear purpose.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <div class="process-number">01</div>
+                <h3>Discover</h3>
+                <p>We understand your goals, audience, brand and the problem your website needs to solve.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">02</div>
+                <h3>Design</h3>
+                <p>We develop the visual direction, structure and user experience for your digital presence.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">03</div>
+                <h3>Develop</h3>
+                <p>We bring the design to life with responsive layouts, functionality and interactive features.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">04</div>
+                <h3>Launch</h3>
+                <p>We prepare your website for launch and help bring your digital presence online.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <span class="eyebrow">Your Idea Starts Here</span>
+
+            <h2>Let's create something <span class="gradient-text">remarkable.</span></h2>
+
+            <p>
+                Have an idea, a business or a brand that deserves
+                a stronger online presence? Let's turn that vision
+                into a digital experience.
+            </p>
+
+            <a href="contact.html" class="btn btn-primary">Start Your Project ↗</a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">NEX<span>ORA</span></a>
+
+                <p>
+                    Creative thinking. Thoughtful design.
+                    Powerful web development. Building digital
+                    experiences that move businesses forward.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Our Services</h4>
+                <a href="services.html">Website Design</a>
+                <a href="services.html">Web Development</a>
+                <a href="services.html">UI/UX Design</a>
+                <a href="services.html">Website Maintenance</a>
+                <a href="services.html">Branding</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Get in Touch</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="mailto:oketomiwo52@gmail.com">Email NEXORA</a>
+                <a href="https://wa.me/2348161676666" target="_blank" rel="noopener">WhatsApp Nigeria</a>
+                <a href="https://wa.me/447435967118" target="_blank" rel="noopener">WhatsApp UK</a>
+            </div>
+
+        </div>
+
+        <div c.
+lass="footer-bottom">
+            <p>© <span id="year"></span> NEXORA. All rights reserved.</p>
+            <p>Designed with creativity. Developed with purpose.</p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- BACK TO TOP BUTTON -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.innerHTML = isOpen ? "&times;" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.innerHTML = "☰";
     });
+});
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
+/* PROJECT FILTER */
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 680) {
-        closeMenu();
-      }
-    });
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
 
+filterButtons.forEach(button => {
 
-    // PORTFOLIO CATEGORY FILTERS
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const projects = document.querySelectorAll(".project-card");
-
-    filterButtons.forEach(button => {
-
-      button.addEventListener("click", () => {
+    button.addEventListener("click", () => {
 
         const filter = button.dataset.filter;
 
-        filterButtons.forEach(btn => {
-          btn.classList.remove("active");
-        });
-
+        filterButtons.forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
 
-        projects.forEach(project => {
+        projectCards.forEach(card => {
 
-          const matches =
-            filter === "all" ||
-            project.dataset.category === filter;
+            const category = card.dataset.category;
 
-          project.classList.toggle("hidden", !matches);
+            if (filter === "all" || category === filter) {
+                card.classList.remove("hide");
+                card.style.animation = "none";
+
+                requestAnimationFrame(() => {
+                    card.style.animation = "fadeIn .5s both";
+                });
+
+            } else {
+                card.classList.add("hide");
+            }
 
         });
-
-      });
 
     });
 
+});
 
-    // SCROLL REVEAL ANIMATIONS
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+/* SCROLL REVEAL */
 
-        entries.forEach(entry => {
+const revealObserver = new IntersectionObserver((entries, observer) => {
 
-          if (entry.isIntersecting) {
+    entries.forEach(entry => {
 
+        if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-
             observer.unobserve(entry.target);
+        }
 
-          }
+    });
 
-        });
+}, {
+    threshold: 0.12
+});
 
-      },
-      {
-        threshold: 0.12
-      }
-    );
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
 
-    document.querySelectorAll(".reveal").forEach(
-      (element, index) => {
+/* SCROLL PROGRESS + BACK TO TOP */
 
-        element.style.transitionDelay =
-          (index % 3) * 70 + "ms";
+const progressBar = document.getElementById("progressBar");
+const backTop = document.getElementById("backTop");
 
-        revealObserver.observe(element);
+window.addEventListener("scroll", () => {
 
-      }
-    );
+    const scrollTop = window.scrollY;
+    const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
 
+    const progress = pageHeight > 0 ? (scrollTop / pageHeight) * 100 : 0;
 
-    // SCROLL PROGRESS
-    const progress = document.getElementById("progress");
-    const backTop = document.getElementById("backTop");
+    progressBar.style.width = progress + "%";
 
-    function updateScroll() {
-
-      const total =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
-
-      const percent =
-        total > 0
-          ? (window.scrollY / total) * 100
-          : 0;
-
-      progress.style.width = percent + "%";
-
-      backTop.classList.toggle(
-        "show",
-        window.scrollY > 500
-      );
-
+    if (scrollTop > 450) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
     }
 
-    window.addEventListener(
-      "scroll",
-      updateScroll,
-      { passive: true }
-    );
+});
 
-    updateScroll();
+/* BACK TO TOP BUTTON */
 
-
-    // BACK TO TOP
-    backTop.addEventListener("click", () => {
-
-      window.scrollTo({
+backTop.addEventListener("click", () => {
+    window.scrollTo({
         top: 0,
         behavior: "smooth"
-      });
-
     });
+});
 
+/* CURRENT YEAR */
 
-    // AUTOMATIC FOOTER YEAR
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  </script>
+</script>
 
 </body>
 </html>
